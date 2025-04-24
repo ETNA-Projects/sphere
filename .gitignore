@@ -1,0 +1,36 @@
+# Compiled class file
+*.class
+
+# Java ignore
+*.project
+.settings/
+.classpath
+target/
+bin/
+*.orig
+.tern-project
+*.iml
+.idea
+WebContent
+Servers
+.metadata
+.recommenders
+.factorypath
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# IDE ignore
+.sonarlint/
+.sts4-cache/
+.vs/
+.vscode/
+.scannerwork/
+.DS_Store
+
+# Ignore all .gitignore except root one
+.gitignore
+!/.gitignore
+
+# Project specific
+logs/
