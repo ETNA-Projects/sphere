@@ -3,20 +3,20 @@ package com.quest.etna.dto;
 import com.quest.etna.model.UserRole;
 import com.quest.etna.model.User;
 
-public class UserRegister {
+public class UserRegisterDto {
     private int id;
     private String username;
     private UserRole role;
 
-    public UserRegister() {}
+    public UserRegisterDto() {}
 
-    public UserRegister(int id, String username, UserRole role) {
+    public UserRegisterDto(int id, String username, UserRole role) {
         this.id = id;
         this.username = username;
         this.role = role;
     }
 
-    public UserRegister(User user) {
+    public UserRegisterDto(User user) {
         this.id = user.getId();
         this.username = user.getUsername();
         this.role = user.getRole();
