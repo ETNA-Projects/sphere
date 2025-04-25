@@ -29,6 +29,8 @@ import java.util.HashMap;
 
 import java.util.Optional;
 
+import org.springframework.security.core.userdetails.UserDetails;
+
 @RestController
 @RequestMapping
 public class AuthenticationController {
@@ -70,16 +72,14 @@ public class AuthenticationController {
         User savedUser = userRepository.save(newUser);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(
-                new UserRegisterDto(savedUser)
-        );
+                new UserRegisterDto(savedUser));
     }
 
     @PostMapping("/authenticate")
     public ResponseEntity<?> authenticate(@RequestBody AuthenticationRequestDto request) {
         try {
             authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
-            );
+                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 
             var user = userDetailsService.loadUserByUsername(request.getUsername());
             var token = jwtTokenUtil.generateToken(user.getUsername());
@@ -88,5 +88,22 @@ public class AuthenticationController {
         } catch (AuthenticationException e) {
             return ResponseEntity.status(401).body("{\"error\": \"Invalid credentials\"}");
         }
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<?> getCurrentUser(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Unauthorized"));
+        }
+
+        Object principal = authentication.getPrincipal();
+
+        if (!(principal instanceof UserDetails userDetails)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Invalid user details"));
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "username", userDetails.getUsername(),
+                "roles", userDetails.getAuthorities().stream().map(auth -> auth.getAuthority()).toList()));
     }
 }
