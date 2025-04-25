@@ -1,6 +1,7 @@
 package com.quest.etna.controller;
 
 import com.quest.etna.dto.UserRegisterDto;
+import com.quest.etna.dto.RegisterRequest;
 import com.quest.etna.model.User;
 import com.quest.etna.model.UserRole;
 import com.quest.etna.repositories.UserRepository;
@@ -22,7 +23,10 @@ public class AuthenticationController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestParam String username, @RequestParam String password) {
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        String username = request.getUsername();
+        String password = request.getPassword();
+
         if (username == null || password == null || username.isBlank() || password.isBlank()) {
             return ResponseEntity
                     .badRequest()
