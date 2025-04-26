@@ -21,6 +21,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.quest.etna.config.JwtTokenUtil;
+import com.quest.etna.dto.UserMeDto;
 
 import com.quest.etna.model.User;
 import com.quest.etna.repositories.UserRepository;
@@ -97,13 +98,14 @@ public class AuthenticationController {
         }
 
         Object principal = authentication.getPrincipal();
-
         if (!(principal instanceof UserDetails userDetails)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Invalid user details"));
         }
 
-        return ResponseEntity.ok(Map.of(
-                "username", userDetails.getUsername(),
-                "roles", userDetails.getAuthorities().stream().map(auth -> auth.getAuthority()).toList()));
+        var response = new UserMeDto(
+                userDetails.getUsername(),
+                userDetails.getAuthorities().stream().map(auth -> auth.getAuthority()).toList());
+
+        return ResponseEntity.ok(response);
     }
 }
