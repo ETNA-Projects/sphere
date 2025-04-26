@@ -27,6 +27,8 @@ import com.quest.etna.model.User;
 import com.quest.etna.repositories.UserRepository;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.List;
+import org.springframework.security.core.GrantedAuthority;
 
 import java.util.Optional;
 
@@ -98,14 +100,16 @@ public class AuthenticationController {
         }
 
         Object principal = authentication.getPrincipal();
+
         if (!(principal instanceof UserDetails userDetails)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Invalid user details"));
         }
 
-        var response = new UserMeDto(
-                userDetails.getUsername(),
-                userDetails.getAuthorities().stream().map(auth -> auth.getAuthority()).toList());
+        List<String> roles = userDetails.getAuthorities()
+                .stream()
+                .map(GrantedAuthority::getAuthority)
+                .toList();
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(new UserMeDto(userDetails.getUsername(), roles));
     }
 }
