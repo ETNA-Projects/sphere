@@ -60,6 +60,7 @@ public class User {
         this.username = username;
     }
 
+ 
     public String getPassword() {
         return password;
     }
@@ -113,6 +114,7 @@ public class User {
     }
 
     @Override
+
     public int hashCode() {
         return Objects.hash(id, username, password, role, creationDate, updatedDate);
     }

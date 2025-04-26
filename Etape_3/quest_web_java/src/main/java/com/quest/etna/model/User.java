@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -65,6 +67,8 @@ public class User implements UserDetails {
     public void setUsername(String username) {
         this.username = username;
     }
+
+    @JsonIgnore 
 
     public String getPassword() {
         return password;

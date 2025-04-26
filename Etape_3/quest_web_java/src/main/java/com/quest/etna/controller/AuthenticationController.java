@@ -95,15 +95,20 @@ public class AuthenticationController {
 
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser(Authentication authentication) {
+
         if (authentication == null || !authentication.isAuthenticated()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Unauthorized"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                                .body(Map.of("error", "Unauthorized"));
         }
 
         Object principal = authentication.getPrincipal();
 
-        if (!(principal instanceof UserDetails userDetails)) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Invalid user details"));
+        if (!(principal instanceof UserDetails)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                                .body(Map.of("error", "Invalid user details"));
         }
+
+        UserDetails userDetails = (UserDetails) principal;
 
         return ResponseEntity.ok(userDetails);
     }
