@@ -57,25 +57,27 @@ public class AuthenticationController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestParam String username, @RequestParam String password) {
-        if (username == null || password == null || username.isBlank() || password.isBlank()) {
-            return ResponseEntity.badRequest().body("{\"error\": \"Username and password must not be empty\"}");
+    public ResponseEntity<?> register(@RequestBody AuthenticationRequestDto request) {
+
+        if (request.getUsername() == null || request.getPassword() == null
+                || request.getUsername().isBlank() || request.getPassword().isBlank()) {
+            return ResponseEntity.badRequest()
+                                .body(Map.of("error", "Username and password must not be empty"));
         }
 
-        Optional<User> existingUser = userRepository.findByUsername(username.toLowerCase());
-        if (existingUser.isPresent()) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("{\"error\": \"Username already exists\"}");
+        if (userRepository.findByUsername(request.getUsername().toLowerCase()).isPresent()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                                .body(Map.of("error", "Username already exists"));
         }
 
         User newUser = new User();
-        newUser.setUsername(username.toLowerCase());
-        newUser.setPassword(passwordEncoder.encode(password));
+        newUser.setUsername(request.getUsername().toLowerCase());
+        newUser.setPassword(passwordEncoder.encode(request.getPassword()));
         newUser.setRole(UserRole.ROLE_USER);
 
         User savedUser = userRepository.save(newUser);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                new UserRegisterDto(savedUser));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new UserRegisterDto(savedUser));
     }
 
     @PostMapping("/authenticate")
