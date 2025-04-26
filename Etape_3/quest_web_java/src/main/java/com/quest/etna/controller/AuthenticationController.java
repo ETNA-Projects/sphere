@@ -105,11 +105,6 @@ public class AuthenticationController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Invalid user details"));
         }
 
-        List<String> roles = userDetails.getAuthorities()
-                .stream()
-                .map(GrantedAuthority::getAuthority)
-                .toList();
-
-        return ResponseEntity.ok(new UserMeDto(userDetails.getUsername(), roles));
+        return ResponseEntity.ok(userDetails);
     }
 }
