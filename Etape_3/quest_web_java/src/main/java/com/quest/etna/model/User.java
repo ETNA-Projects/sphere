@@ -42,7 +42,8 @@ public class User implements UserDetails {
     @Column(name = "updated_date")
     private LocalDateTime updatedDate;
 
-    public User() {
+    @PrePersist
+    public void prePersist() {
         this.creationDate = LocalDateTime.now();
     }
 
@@ -60,6 +61,7 @@ public class User implements UserDetails {
         this.id = id;
     }
 
+    @Override
     public String getUsername() {
         return username;
     }
@@ -68,8 +70,8 @@ public class User implements UserDetails {
         this.username = username;
     }
 
-    @JsonIgnore 
-
+    @JsonIgnore
+    @Override
     public String getPassword() {
         return password;
     }
@@ -86,6 +88,7 @@ public class User implements UserDetails {
         this.role = role;
     }
 
+    @JsonIgnore
     public LocalDateTime getCreationDate() {
         return creationDate;
     }
@@ -94,6 +97,7 @@ public class User implements UserDetails {
         this.creationDate = creationDate;
     }
 
+    @JsonIgnore
     public LocalDateTime getUpdatedDate() {
         return updatedDate;
     }
@@ -116,10 +120,14 @@ public class User implements UserDetails {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         User user = (User) o;
-        return id == user.id && Objects.equals(username, user.username) && Objects.equals(password, user.password) && role == user.role && Objects.equals(creationDate, user.creationDate) && Objects.equals(updatedDate, user.updatedDate);
+        return id == user.id && Objects.equals(username, user.username) && Objects.equals(password, user.password)
+                && role == user.role && Objects.equals(creationDate, user.creationDate)
+                && Objects.equals(updatedDate, user.updatedDate);
     }
 
     @Override

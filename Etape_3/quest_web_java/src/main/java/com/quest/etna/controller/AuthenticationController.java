@@ -62,12 +62,12 @@ public class AuthenticationController {
         if (request.getUsername() == null || request.getPassword() == null
                 || request.getUsername().isBlank() || request.getPassword().isBlank()) {
             return ResponseEntity.badRequest()
-                                .body(Map.of("error", "Username and password must not be empty"));
+                    .body(Map.of("error", "Username and password must not be empty"));
         }
 
         if (userRepository.findByUsername(request.getUsername().toLowerCase()).isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
-                                .body(Map.of("error", "Username already exists"));
+                    .body(Map.of("error", "Username already exists"));
         }
 
         User newUser = new User();
@@ -91,27 +91,13 @@ public class AuthenticationController {
 
             return ResponseEntity.ok(new AuthenticationResponseDto(token));
         } catch (AuthenticationException e) {
-            return ResponseEntity.status(401).body("{\"error\": \"Invalid credentials\"}");
+            return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials"));
         }
     }
 
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser(Authentication authentication) {
-
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                                .body(Map.of("error", "Unauthorized"));
-        }
-
-        Object principal = authentication.getPrincipal();
-
-        if (!(principal instanceof UserDetails)) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                                .body(Map.of("error", "Invalid user details"));
-        }
-
-        UserDetails userDetails = (UserDetails) principal;
-
-        return ResponseEntity.ok(userDetails);
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(new UserRegisterDto(user));
     }
 }
