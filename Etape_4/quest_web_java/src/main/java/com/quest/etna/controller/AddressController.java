@@ -55,10 +55,16 @@ public class AddressController {
 
     @PostMapping
     public ResponseEntity<?> create(@Valid @RequestBody Address address, Authentication auth) {
-        User currentUser = (User) auth.getPrincipal();
-        address.setUser(currentUser);
-        Address saved = addressRepository.save(address);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        try {
+            User currentUser = (User) auth.getPrincipal();
+            address.setUser(currentUser);
+            Address saved = addressRepository.save(address);
+            return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Une erreur s'est produite lors de l'ajout de l'adresse"));
+        }
     }
 
     @PutMapping("/{id}")
