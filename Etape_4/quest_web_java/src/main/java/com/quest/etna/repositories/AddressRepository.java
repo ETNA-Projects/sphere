@@ -1,4 +1,4 @@
-package main.java.com.quest.etna.repositories;
+package com.quest.etna.repositories;
 
 import com.quest.etna.model.Address;
 import com.quest.etna.model.User;

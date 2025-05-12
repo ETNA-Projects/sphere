@@ -1,4 +1,4 @@
-package main.java.com.quest.etna.controller;
+package com.quest.etna.controller;
 
 import com.quest.etna.model.Address;
 import com.quest.etna.model.User;
@@ -36,7 +36,7 @@ public class AddressController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getById(@PathVariable int id, Authentication auth) {
+    public ResponseEntity<?> getById(@PathVariable Long id, Authentication auth) {
         User currentUser = (User) auth.getPrincipal();
         Optional<Address> opt = addressRepository.findById(id);
 
@@ -62,7 +62,7 @@ public class AddressController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> update(@PathVariable int id, @RequestBody Map<String, Object> updates, Authentication auth) {
+    public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Map<String, Object> updates, Authentication auth) {
         User currentUser = (User) auth.getPrincipal();
         Optional<Address> opt = addressRepository.findById(id);
 
@@ -86,7 +86,7 @@ public class AddressController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> delete(@PathVariable int id, Authentication auth) {
+    public ResponseEntity<?> delete(@PathVariable Long id, Authentication auth) {
         User currentUser = (User) auth.getPrincipal();
         Optional<Address> opt = addressRepository.findById(id);
 

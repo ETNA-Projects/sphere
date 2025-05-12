@@ -1,4 +1,4 @@
-package main.java.com.quest.etna.controller;
+package com.quest.etna.controller;
 
 import com.quest.etna.model.User;
 import com.quest.etna.model.UserRole;
