@@ -42,6 +42,9 @@ public class User implements UserDetails {
     @Column(name = "updated_date")
     private LocalDateTime updatedDate;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Address> addresses;
+
     @PrePersist
     public void prePersist() {
         this.creationDate = LocalDateTime.now();
@@ -106,6 +109,14 @@ public class User implements UserDetails {
         this.updatedDate = updatedDate;
     }
 
+    public List<Address> getAddresses() {
+        return addresses;
+    }
+
+    public void setAddresses(List<Address> addresses) {
+        this.addresses = addresses;
+    }
+
     @Override
     public String toString() {
         return "User{" +
@@ -115,6 +126,7 @@ public class User implements UserDetails {
                 ", role=" + role +
                 ", creationDate=" + creationDate +
                 ", updatedDate=" + updatedDate +
+                ", addresses=" + addresses +
                 '}';
     }
 
