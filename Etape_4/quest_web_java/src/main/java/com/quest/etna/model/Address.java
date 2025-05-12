@@ -38,20 +38,20 @@ public class Address {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "creation_date", nullable = false)
+    @Column(name = "creation_date")
     private LocalDateTime creationDate;
 
     @Column(name = "updated_date")
     private LocalDateTime updatedDate;
 
     @PrePersist
-    protected void onCreate() {
-        creationDate = updatedDate = LocalDateTime.now();
+    public void prePersist() {
+        this.creationDate = LocalDateTime.now();
     }
 
     @PreUpdate
-    protected void onUpdate() {
-        updatedDate = LocalDateTime.now();
+    public void preUpdate() {
+        this.updatedDate = LocalDateTime.now();
     }
 
     public int getId() {
