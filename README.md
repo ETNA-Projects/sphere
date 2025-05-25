@@ -1,175 +1,261 @@
-# Quest Web Java - API REST Spring Boot
+# Sphere - Application de Gestion d'Utilisateurs
 
-Ce projet est une API REST développée avec **Spring Boot 3**, utilisant une base de données **MySQL** et couvrant trois étapes de progression :
+Sphere est une application web moderne développée avec **Spring Boot 3** pour le backend et **Next.js 14** pour le frontend. Elle offre un système complet de gestion d'utilisateurs avec authentification JWT, gestion des profils et des adresses.
 
-- Étape 1 : Initialisation du projet et configuration de base
-- Étape 2 : Ajout de l'entité `User`, mapping JPA, DTOs, controller `/register`
-- Étape 3 : Sécurité avec Spring Security + JWT, endpoints `/authenticate` et `/me`
+## 🚀 Fonctionnalités
+
+### 🔐 Authentification & Sécurité
+- **Inscription** avec possibilité de créer des comptes administrateur (mode démo)
+- **Connexion** avec JWT (Access Token + Refresh Token)
+- **Déconnexion** automatique avec nettoyage des tokens
+- **Rafraîchissement automatique** des tokens expirés
+- **Protection des routes** côté frontend et backend
+
+### 👤 Gestion des Utilisateurs
+- **Profil utilisateur** avec modification du nom d'utilisateur
+- **Gestion des adresses** (ajout, modification, suppression)
+- **Suppression de compte** avec confirmation
+- **Liste des utilisateurs** (réservée aux administrateurs)
+- **Rôles** : Utilisateur standard et Administrateur
+
+### 🎨 Interface Utilisateur
+- **Design moderne** avec Tailwind CSS et shadcn/ui
+- **Navbar globale** avec navigation contextuelle
+- **Page d'accueil animée** avec Hero dynamique
+- **Formulaires validés** avec react-hook-form et zod
+- **Notifications** avec Sonner
+- **Mode responsive** pour mobile et desktop
 
 ## 🔧 Technologies
 
-- Java 21
-- Spring Boot 3.4.5
-- Spring Data JPA
-- Spring Security (JWT)
-- MySQL
-- Maven
+### Backend
+- **Java 21**
+- **Spring Boot 3.4.5**
+- **Spring Security** (JWT)
+- **Spring Data JPA**
+- **MySQL**
+- **Maven**
+
+### Frontend
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **shadcn/ui**
+- **React Hook Form** + **Zod**
+- **Framer Motion** (animations)
+- **Axios** (requêtes HTTP)
 
 ## 📁 Structure du projet
 
 ```
-quest_web_java/
-├── src/
-│   └── main/
-│       └── java/com/quest/etna/
-│           ├── config/               # Configuration de sécurité, JWT
-│           ├── controller/           # Contrôleurs REST
-│           ├── dto/                  # Objets de transfert de données
-│           ├── model/                # Entités JPA
-│           ├── repositories/         # Interfaces JPA Repository
-│           └── service/              # Services liés à la sécurité
-├── src/main/resources/
-│   └── application.properties        # Configuration base de données
-├── pom.xml                           # Dépendances Maven
+Projet Java Springboot/
+├── quest_web_java/                  # Backend Spring Boot
+│   ├── src/main/java/com/quest/etna/
+│   │   ├── config/                  # Configuration JWT, CORS, Sécurité
+│   │   ├── controller/              # Contrôleurs REST (User, Address, Auth)
+│   │   ├── dto/                     # DTOs (User, Address, Auth)
+│   │   ├── exception/               # Exceptions personnalisées
+│   │   ├── interfaces/              # Interfaces des services
+│   │   ├── model/                   # Entités JPA (User, Address)
+│   │   ├── repositories/            # Repositories JPA
+│   │   └── service/                 # Services métier
+│   └── src/main/resources/
+│       └── application.properties   # Configuration BDD
+├── frontend/                        # Frontend Next.js
+│   ├── src/
+│   │   ├── app/                     # Pages et layouts (App Router)
+│   │   ├── components/              # Composants réutilisables
+│   │   ├── context/                 # Contexte d'authentification
+│   │   ├── dto/                     # Types TypeScript
+│   │   ├── hooks/                   # Hooks personnalisés
+│   │   ├── lib/                     # Utilitaires
+│   │   └── services/                # Services API
+│   ├── package.json
+│   └── tailwind.config.js
 └── README.md
 ```
 
-## ⚙️ Installation & Exécution
+## ⚙️ Installation & Lancement
 
 ### 1. Prérequis
 
-- Java 21 installé
-- Maven (`./mvnw`) prêt à l’emploi
-- MySQL en local ou accessible avec les identifiants définis dans `application.properties`
+- **Java 21** installé
+- **Node.js 18+** et **npm**
+- **MySQL** en local ou accessible
+- **Maven** (inclus avec `./mvnw`)
 
-### 2. Configuration
+### 2. Configuration de la base de données
 
-Créer la base de données `quest_db` (ou autre selon le fichier de config) et renseigner vos identifiants dans :
+Créer la base de données MySQL :
+
+```sql
+CREATE DATABASE quest_db;
+```
+
+Configurer les identifiants dans `quest_web_java/src/main/resources/application.properties` :
 
 ```properties
-# src/main/resources/application.properties
-
 spring.datasource.url=jdbc:mysql://localhost:3306/quest_db
 spring.datasource.username=root
 spring.datasource.password=yourpassword
+spring.jpa.hibernate.ddl-auto=update
 ```
 
-### 3. Lancer le projet
+### 3. Lancement du Backend
 
 ```bash
-# Nettoyage + compilation
+cd quest_web_java
+
+# Compilation
 ./mvnw clean package -DskipTests
 
-# Exécution
+# Lancement
 java -jar target/quest_web-0.0.1-SNAPSHOT.jar
 ```
 
-L’API sera accessible sur `http://localhost:8090`.
+Le backend sera accessible sur `http://localhost:8090`
 
-## ✅ Étapes couvertes
+### 4. Lancement du Frontend
 
-### Étape 1 : Initialisation
+```bash
+cd frontend
 
-- Création d’un projet Spring Boot via Spring Initializr
-- Configuration de la base de données MySQL
-- Lancement du projet avec `/actuator/health` (test de vie)
+# Installation des dépendances
+npm install
 
-### Étape 2 : Création de l'entité `User`
-
-- Création de l'entité `User` avec :
-  - `id`, `username`, `password`, `role`, `creationDate`, `updatedDate`
-- Utilisation de `@PrePersist` et `@PreUpdate`
-- Mise en place d’un `UserRepository`
-- Implémentation du controller `POST /register`
-- Vérification des utilisateurs existants
-- Encodage du mot de passe avec **BCrypt**
-- Création du DTO `UserRegisterDto` pour ne retourner que `id`, `username`, `role`
-
-### Étape 3 : Sécurité avec JWT
-
-- Configuration complète de Spring Security :
-  - Filtres personnalisés JWT (`JwtAuthenticationFilter`)
-  - `AuthenticationProvider` + `AuthenticationManager`
-  - `JwtTokenUtil` pour la génération et validation des tokens
-- Implémentation de l’endpoint `POST /authenticate` pour recevoir un JWT
-- Endpoint sécurisé `GET /me` retournant les infos de l’utilisateur connecté (`id`, `username`, `role` uniquement)
-
-## 🔐 Endpoints disponibles
-
-### POST `/register`
-
-Crée un nouvel utilisateur. Exemples :
-
-```json
-{
-  "username": "john",
-  "password": "secret"
-}
+# Lancement en mode développement
+npm run dev
 ```
 
-Réponse (201 Created) :
+Le frontend sera accessible sur `http://localhost:3000`
 
-```json
-{
-  "id": 1,
-  "username": "john",
-  "role": "ROLE_USER"
-}
+## 🎯 Guide d'utilisation
+
+### 1. Première connexion
+
+1. **Accédez à** `http://localhost:3000`
+2. **Cliquez sur "S'inscrire"**
+3. **Créez un compte** (activez le toggle "Administrateur" pour un compte admin)
+4. **Connectez-vous** avec vos identifiants
+
+### 2. Gestion du profil
+
+- **Modifier le nom d'utilisateur** : Cliquez sur "Modifier" dans votre profil
+- **Gérer les adresses** : Ajoutez, modifiez ou supprimez vos adresses
+- **Supprimer le compte** : Bouton de suppression avec confirmation
+
+### 3. Administration (Comptes Admin)
+
+- **Liste des utilisateurs** : Accès via l'onglet "Utilisateurs"
+- **Modification des profils** : Édition de tous les utilisateurs
+- **Suppression d'utilisateurs** : Gestion complète des comptes
+
+### 4. Navigation
+
+- **Navbar globale** : Toujours accessible avec navigation contextuelle
+- **Onglets dynamiques** : "Mon Profil" et "Utilisateurs" (si admin)
+- **Indicateur de rôle** : Badge coloré dans la navbar
+- **Déconnexion** : Bouton accessible partout
+
+## 🔗 API Endpoints
+
+### Authentification
+- `POST /register` - Inscription
+- `POST /authenticate` - Connexion
+- `POST /auth/refresh` - Rafraîchissement du token
+- `GET /me` - Informations utilisateur connecté
+
+### Utilisateurs
+- `GET /user` - Liste des utilisateurs
+- `GET /user/{id}` - Détails d'un utilisateur
+- `GET /user/{id}/full` - Utilisateur avec adresses
+- `PUT /user/{id}` - Modification utilisateur
+- `PUT /user/{id}/full` - Modification complète
+- `DELETE /user/{id}` - Suppression utilisateur
+
+### Adresses
+- `GET /address` - Liste des adresses
+- `GET /address/{id}` - Détails d'une adresse
+- `POST /address` - Création d'adresse
+- `PUT /address/{id}` - Modification d'adresse
+- `DELETE /address/{id}` - Suppression d'adresse
+
+## 🛡️ Sécurité
+
+### Backend
+- **JWT** avec Access Token (25min) et Refresh Token (7 jours)
+- **Validation des permissions** sur chaque endpoint
+- **Hashage des mots de passe** avec BCrypt
+- **CORS** configuré pour le frontend
+
+### Frontend
+- **Intercepteurs Axios** pour l'injection automatique des tokens
+- **Rafraîchissement automatique** des tokens expirés
+- **Protection des routes** avec redirection automatique
+- **Nettoyage des tokens** à la déconnexion
+
+## 🎨 Design & UX
+
+- **Interface moderne** avec composants shadcn/ui
+- **Formulaires intelligents** avec validation en temps réel
+- **Notifications contextuelles** pour les actions utilisateur (Toaster)
+- **Design responsive** adapté à tous les écrans
+- **Thème cohérent** avec variables CSS personnalisées
+
+## 🚀 Fonctionnalités avancées
+
+### Gestion d'état
+- **Contexte d'authentification** global
+- **Synchronisation automatique** des données utilisateur
+- **Gestion des erreurs** avec retry automatique
+
+### Validation
+- **Schémas Zod** pour la validation côté client
+- **Validation Bean** côté serveur
+- **Messages d'erreur** contextuels
+
+## 👥 Rôles et Permissions
+
+### Utilisateur Standard
+- ✅ Voir et modifier son profil
+- ✅ Gérer ses adresses
+- ✅ Supprimer son compte
+- ✅ Accès aux autres utilisateurs
+- ❌ Modifier tous les profils
+- ❌ Supprimer tous les comptes
+
+### Administrateur
+- ✅ Toutes les permissions utilisateur
+- ✅ Voir la liste de tous les utilisateurs
+- ✅ Modifier tous les profils
+- ✅ Supprimer tous les comptes
+- ✅ Accès à l'interface d'administration
+
+## 🔧 Développement
+
+### Scripts disponibles (Frontend)
+```bash
+npm run dev          # Développement
+npm run build        # Build de production
+npm run start        # Serveur de production
+npm run lint         # Linting
 ```
 
-### POST `/authenticate`
-
-Authentifie un utilisateur et retourne un JWT.
-
-```json
-{
-  "username": "john",
-  "password": "secret"
-}
+### Scripts disponibles (Backend)
+```bash
+./mvnw clean         # Nettoyage
+./mvnw compile       # Compilation
+./mvnw test          # Tests
+./mvnw package       # Package JAR
 ```
 
-Réponse (200 OK) :
+## ✍️ Auteurs
 
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
-```
+**Luis DOUDEAU** & **Jonathan JORY**  
+Projet ETNA – Développement d'API REST avec Spring Boot et Frontend React/Next.js
 
-### GET `/me` (Protégé)
+---
 
-Nécessite un token dans le header `Authorization`.
+*Application développée dans le cadre du cursus ETNA pour l'apprentissage des technologies web modernes.*
 
-```http
-Authorization: Bearer <token>
-```
 
-Réponse (200 OK) :
-
-```json
-{
-  "id": 1,
-  "username": "john",
-  "role": "ROLE_USER"
-}
-```
-
-## ✅ Bonnes pratiques intégrées
-
-- Mot de passe jamais retourné (annoté `@JsonIgnore`)
-- DTOs utilisés pour exposer uniquement les données nécessaires
-- Vérification des champs vides
-- Gestion des erreurs : utilisateur existant, mauvais credentials, etc.
-- Base de données auto-mise à jour à chaque lancement
-
-## 💬 À propos
-
-Projet réalisé dans le cadre du cursus **ETNA** – développement backend avec **Spring Boot**.  
-Les étapes sont validées par le professeur au fil de l’avancement.
-
-## ✍️ Auteur
-
-**Luis (alias doudea_l)** \
-**Jonathan (alias jory_j)**  
-
-Projet ETNA – Étape 3
