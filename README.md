@@ -101,6 +101,33 @@ spring.datasource.password=yourpassword
 spring.jpa.hibernate.ddl-auto=update
 ```
 
+Si vous utilisez mariaDB :
+
+```properties
+spring.datasource.url=jdbc:mariadb://localhost:3306/quest_db
+spring.datasource.username=springuser
+spring.datasource.password=springpass
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MariaDBDialect
+```
+Vous devrez également remplacer la dépendance MySQL par MariaDB `quest_web_java/pom.xml` :
+
+		<!-- MySQL -->
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+Par ceci :
+        <!-- MariadDB -->
+		<dependency>
+			<groupId>org.mariadb.jdbc</groupId>
+			<artifactId>mariadb-java-client</artifactId>
+			<version>3.3.2</version>
+		</dependency>
+
 ### 3. Lancement du Backend
 
 ```bash
