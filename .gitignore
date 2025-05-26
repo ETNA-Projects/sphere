@@ -34,3 +34,9 @@ replay_pid*
 
 # Project specific
 logs/
+
+# node_modules
+node_modules/
+# .next
+.next/
+
