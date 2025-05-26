@@ -113,7 +113,7 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MariaDBDialect
 ```
 Vous devrez également remplacer la dépendance MySQL par MariaDB `quest_web_java/pom.xml` :
 
-		<!-- MySQL -->
+		-- MySQL --
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
@@ -121,7 +121,8 @@ Vous devrez également remplacer la dépendance MySQL par MariaDB `quest_web_jav
 		</dependency>
 
 Par ceci :
-		<!-- MariadDB -->
+
+		-- MariadDB --
 		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
