@@ -121,7 +121,7 @@ Vous devrez également remplacer la dépendance MySQL par MariaDB `quest_web_jav
 		</dependency>
 
 Par ceci :
-        <!-- MariadDB -->
+		<!-- MariadDB -->
 		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
