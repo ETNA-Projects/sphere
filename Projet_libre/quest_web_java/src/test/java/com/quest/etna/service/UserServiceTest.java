@@ -40,7 +40,7 @@ class UserServiceTest {
     user = new User();
     user.setId(1);
     user.setUsername("user");
-    user.setRole(UserRole.ROLE_USER);
+    user.setRole(UserRole.ROLE_STUDENT);
     user.setAddresses(new ArrayList<>());
 
     admin = new User();
@@ -54,7 +54,7 @@ class UserServiceTest {
     User anotherUser = new User();
     anotherUser.setId(3);
     anotherUser.setUsername("another");
-    anotherUser.setRole(UserRole.ROLE_USER);
+    anotherUser.setRole(UserRole.ROLE_STUDENT);
 
     when(userRepository.findAll()).thenReturn(Arrays.asList(user, anotherUser));
 
@@ -98,7 +98,7 @@ class UserServiceTest {
     User updatedUser = new User();
     updatedUser.setId(1);
     updatedUser.setUsername("newuser");
-    updatedUser.setRole(UserRole.ROLE_USER);
+    updatedUser.setRole(UserRole.ROLE_STUDENT);
 
     when(userRepository.findById(1)).thenReturn(Optional.of(user));
     when(userRepository.findByUsername("newuser")).thenReturn(Optional.empty());
@@ -114,7 +114,7 @@ class UserServiceTest {
     User target = new User();
     target.setId(1);
     target.setUsername("user");
-    target.setRole(UserRole.ROLE_USER);
+    target.setRole(UserRole.ROLE_STUDENT);
 
     when(userRepository.findById(1)).thenReturn(Optional.of(target));
     when(userRepository.findByUsername("updated")).thenReturn(Optional.empty());
@@ -130,7 +130,7 @@ class UserServiceTest {
     User anotherUser = new User();
     anotherUser.setId(3);
     anotherUser.setUsername("other");
-    anotherUser.setRole(UserRole.ROLE_USER);
+    anotherUser.setRole(UserRole.ROLE_STUDENT);
 
     when(userRepository.findById(3)).thenReturn(Optional.of(anotherUser));
     Map<String, Object> updates = Map.of("username", "test");
@@ -144,7 +144,7 @@ class UserServiceTest {
     User takenUser = new User();
     takenUser.setId(10);
     takenUser.setUsername("taken");
-    takenUser.setRole(UserRole.ROLE_USER);
+    takenUser.setRole(UserRole.ROLE_STUDENT);
 
     when(userRepository.findById(1)).thenReturn(Optional.of(user));
     when(userRepository.findByUsername("taken")).thenReturn(Optional.of(takenUser));
@@ -200,7 +200,7 @@ class UserServiceTest {
     User anotherUser = new User();
     anotherUser.setId(3);
     anotherUser.setUsername("other");
-    anotherUser.setRole(UserRole.ROLE_USER);
+    anotherUser.setRole(UserRole.ROLE_STUDENT);
 
     UserFullDto incoming = new UserFullDto();
     incoming.setUsername("other");
@@ -292,16 +292,14 @@ class UserServiceTest {
   @Test
   void testDeleteUser_asSelf_success() {
     when(userRepository.findById(1)).thenReturn(Optional.of(user));
-    Map<String, Boolean> result = userService.deleteUser(1, user);
-    assertEquals(Map.of("success", true), result);
+    userService.deleteUser(1, user);
     verify(userRepository).delete(user);
   }
 
   @Test
   void testDeleteUser_asAdmin_success() {
     when(userRepository.findById(1)).thenReturn(Optional.of(user));
-    Map<String, Boolean> result = userService.deleteUser(1, admin);
-    assertEquals(Map.of("success", true), result);
+    userService.deleteUser(1, admin);
     verify(userRepository).delete(user);
   }
 

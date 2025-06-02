@@ -48,7 +48,7 @@ class JwtAuthenticationFilterTest {
     user.setId(42);
     user.setUsername("test");
     user.setPassword("password");
-    user.setRole(UserRole.ROLE_USER);
+    user.setRole(UserRole.ROLE_STUDENT);
   }
 
   @Test

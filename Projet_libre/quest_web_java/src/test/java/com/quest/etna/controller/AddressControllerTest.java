@@ -34,7 +34,7 @@ class AddressControllerTest {
     mockUser = new User();
     mockUser.setId(1);
     mockUser.setUsername("testuser");
-    mockUser.setRole(UserRole.ROLE_USER);
+    mockUser.setRole(UserRole.ROLE_STUDENT);
   }
 
   @Test

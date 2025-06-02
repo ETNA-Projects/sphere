@@ -55,7 +55,7 @@ class AuthenticationServiceTest {
     user.setId(1);
     user.setUsername("testuser");
     user.setPassword("encodedPassword");
-    user.setRole(UserRole.ROLE_USER);
+    user.setRole(UserRole.ROLE_STUDENT);
   }
 
   // ----------- REGISTER --------------
@@ -78,7 +78,7 @@ class AuthenticationServiceTest {
     UserRegisterDto result = authenticationService.register(request);
 
     assertEquals("newuser", result.getUsername());
-    assertEquals(UserRole.ROLE_USER, result.getRole());
+    assertEquals(UserRole.ROLE_STUDENT, result.getRole());
     verify(userRepository).findByUsername("newuser");
     verify(userRepository).save(any(User.class));
   }

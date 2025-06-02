@@ -1,0 +1,70 @@
+package com.quest.etna.controller;
+
+import com.quest.etna.dto.ExerciseDto;
+import com.quest.etna.model.User;
+import com.quest.etna.service.ExerciseService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/exercise")
+public class ExerciseController {
+
+  @Autowired
+  private ExerciseService exerciseService;
+
+  @GetMapping
+  public ResponseEntity<List<ExerciseDto>> getAll(Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(exerciseService.getAll(user));
+  }
+
+  @GetMapping("/{id}")
+  public ResponseEntity<ExerciseDto> getById(@PathVariable int id, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(exerciseService.getById(id, user));
+  }
+
+  @PostMapping
+  public ResponseEntity<ExerciseDto> create(@RequestBody ExerciseDto exerciseDto, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.status(HttpStatus.CREATED).body(exerciseService.create(exerciseDto, user));
+  }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<ExerciseDto> update(@PathVariable int id, @RequestBody ExerciseDto exerciseDto,
+      Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(exerciseService.update(id, exerciseDto, user));
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> delete(@PathVariable int id, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    exerciseService.delete(id, user);
+    return ResponseEntity.noContent().build();
+  }
+
+  @GetMapping("/chapter/{chapterId}")
+  public ResponseEntity<List<ExerciseDto>> getByChapter(@PathVariable int chapterId, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(exerciseService.getByChapter(chapterId, user));
+  }
+
+  @GetMapping("/creator/{creatorId}")
+  public ResponseEntity<List<ExerciseDto>> getByCreator(@PathVariable int creatorId, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(exerciseService.getByCreator(creatorId, user));
+  }
+
+  @GetMapping("/search")
+  public ResponseEntity<List<ExerciseDto>> searchByTitle(@RequestParam String title, Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(exerciseService.searchByTitle(title, user));
+  }
+}

@@ -53,7 +53,7 @@ public class AuthenticationService implements IAuthenticationService {
     newUser.setPassword(passwordEncoder.encode(request.getPassword()));
 
     // Assigner le rôle en fonction du champ isAdmin
-    UserRole role = request.getIsAdmin() ? UserRole.ROLE_ADMIN : UserRole.ROLE_USER;
+    UserRole role = request.getIsAdmin() ? UserRole.ROLE_ADMIN : UserRole.ROLE_STUDENT;
     newUser.setRole(role);
 
     return new UserRegisterDto(userRepository.save(newUser));

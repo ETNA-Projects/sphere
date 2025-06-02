@@ -63,7 +63,7 @@ public interface IUserService {
    * 
    * @param id
    * @param currentUser
-   * @return Map<String, Boolean>
+   * @return void
    */
-  Map<String, Boolean> deleteUser(int id, User currentUser);
+  void deleteUser(int id, User currentUser);
 }

@@ -1,0 +1,290 @@
+package com.quest.etna.config;
+
+import com.quest.etna.model.*;
+import com.quest.etna.repositories.*;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Configuration
+public class DataSeeder {
+
+  @Bean
+  public CommandLineRunner seedDatabase(
+      EstablishmentRepository establishmentRepo,
+      ClassroomRepository classroomRepo,
+      UserRepository userRepo,
+      CourseRepository courseRepo,
+      ChapterRepository chapterRepo,
+      ContentRepository contentRepo,
+      DocumentRepository documentRepo,
+      QuizRepository quizRepo,
+      QuizQuestionRepository quizQuestionRepo,
+      QuizAnswerRepository quizAnswerRepo,
+      ExerciseRepository exerciseRepo,
+      PasswordEncoder passwordEncoder) {
+    return args -> {
+
+      // Vérifier si les données existent déjà
+      if (userRepo.findByUsername("teacher1").isPresent()) {
+        System.out.println(">>> DATABASE ALREADY SEEDED - SKIPPING <<<");
+        return;
+      }
+
+      System.out.println(">>> SEEDING DATABASE <<<");
+
+      // --- Establishments ---
+      Establishment etna = new Establishment();
+      etna.setName("ETNA Paris");
+      establishmentRepo.save(etna);
+
+      Establishment polytech = new Establishment();
+      polytech.setName("Polytech Lyon");
+      establishmentRepo.save(polytech);
+
+      // --- Classrooms ---
+      Classroom classA = new Classroom();
+      classA.setClassName("A1");
+      classA.setEstablishment(etna);
+      classroomRepo.save(classA);
+
+      Classroom classB = new Classroom();
+      classB.setClassName("B2");
+      classB.setEstablishment(etna);
+      classroomRepo.save(classB);
+
+      Classroom classC = new Classroom();
+      classC.setClassName("C3");
+      classC.setEstablishment(polytech);
+      classroomRepo.save(classC);
+
+      // --- Teachers & Students ---
+      User teacher1 = new User();
+      teacher1.setUsername("teacher1");
+      teacher1.setPassword(passwordEncoder.encode("password1"));
+      teacher1.setRole(UserRole.ROLE_TEACHER);
+      teacher1.setEstablishment(etna);
+      teacher1.setClassroom(classA);
+      teacher1.setCreationDate(LocalDateTime.now());
+      userRepo.save(teacher1);
+
+      User teacher2 = new User();
+      teacher2.setUsername("teacher2");
+      teacher2.setPassword(passwordEncoder.encode("password2"));
+      teacher2.setRole(UserRole.ROLE_TEACHER);
+      teacher2.setEstablishment(polytech);
+      teacher2.setClassroom(classC);
+      teacher2.setCreationDate(LocalDateTime.now());
+      userRepo.save(teacher2);
+
+      User student1 = new User();
+      student1.setUsername("student1");
+      student1.setPassword(passwordEncoder.encode("password3"));
+      student1.setRole(UserRole.ROLE_STUDENT);
+      student1.setEstablishment(etna);
+      student1.setClassroom(classA);
+      student1.setCreationDate(LocalDateTime.now());
+      userRepo.save(student1);
+
+      User student2 = new User();
+      student2.setUsername("student2");
+      student2.setPassword(passwordEncoder.encode("password4"));
+      student2.setRole(UserRole.ROLE_STUDENT);
+      student2.setEstablishment(etna);
+      student2.setClassroom(classB);
+      student2.setCreationDate(LocalDateTime.now());
+      userRepo.save(student2);
+
+      User student3 = new User();
+      student3.setUsername("student3");
+      student3.setPassword(passwordEncoder.encode("password5"));
+      student3.setRole(UserRole.ROLE_STUDENT);
+      student3.setEstablishment(polytech);
+      student3.setClassroom(classC);
+      student3.setCreationDate(LocalDateTime.now());
+      userRepo.save(student3);
+
+      // Assign main teacher to classes
+      classA.setMainTeacher(teacher1);
+      classB.setMainTeacher(teacher1);
+      classC.setMainTeacher(teacher2);
+      classroomRepo.saveAll(List.of(classA, classB, classC));
+
+      // --- Courses ---
+      Course course1 = new Course();
+      course1.setCourseName("Java Basics");
+      course1.setClassroom(classA);
+      course1.setCreator(teacher1);
+      courseRepo.save(course1);
+
+      Course course2 = new Course();
+      course2.setCourseName("Spring Boot");
+      course2.setClassroom(classB);
+      course2.setCreator(teacher1);
+      courseRepo.save(course2);
+
+      Course course3 = new Course();
+      course3.setCourseName("Web Development");
+      course3.setClassroom(classC);
+      course3.setCreator(teacher2);
+      courseRepo.save(course3);
+
+      // --- Chapters ---
+      Chapter chapter1 = new Chapter();
+      chapter1.setChapterName("Introduction to Java");
+      chapter1.setCourse(course1);
+      chapterRepo.save(chapter1);
+
+      Chapter chapter2 = new Chapter();
+      chapter2.setChapterName("OOP Concepts");
+      chapter2.setCourse(course1);
+      chapterRepo.save(chapter2);
+
+      Chapter chapter3 = new Chapter();
+      chapter3.setChapterName("Getting Started with Spring Boot");
+      chapter3.setCourse(course2);
+      chapterRepo.save(chapter3);
+
+      Chapter chapter4 = new Chapter();
+      chapter4.setChapterName("REST APIs");
+      chapter4.setCourse(course2);
+      chapterRepo.save(chapter4);
+
+      Chapter chapter5 = new Chapter();
+      chapter5.setChapterName("HTML Basics");
+      chapter5.setCourse(course3);
+      chapterRepo.save(chapter5);
+
+      Chapter chapter6 = new Chapter();
+      chapter6.setChapterName("CSS & Styling");
+      chapter6.setCourse(course3);
+      chapterRepo.save(chapter6);
+
+      // --- Documents ---
+      Document doc1 = new Document();
+      doc1.setTitle("Java Syntax Summary");
+      doc1.setDescription("A summary of Java syntax for beginners");
+      doc1.setCreator(teacher1);
+      doc1.setChapter(chapter1);
+      doc1.setFileName("java-syntax.pdf");
+      doc1.setStorageUrl("https://example.com/java-syntax.pdf");
+      documentRepo.save(doc1);
+
+      Document doc2 = new Document();
+      doc2.setTitle("Spring Boot Cheat Sheet");
+      doc2.setDescription("Essential commands and annotations");
+      doc2.setCreator(teacher1);
+      doc2.setChapter(chapter3);
+      doc2.setFileName("spring-boot-cheatsheet.pdf");
+      doc2.setStorageUrl("https://example.com/spring-boot-cheatsheet.pdf");
+      documentRepo.save(doc2);
+
+      Document doc3 = new Document();
+      doc3.setTitle("HTML Reference");
+      doc3.setDescription("All HTML tags and attributes");
+      doc3.setCreator(teacher2);
+      doc3.setChapter(chapter5);
+      doc3.setFileName("html-reference.pdf");
+      doc3.setStorageUrl("https://example.com/html-reference.pdf");
+      documentRepo.save(doc3);
+
+      // --- Quiz with Questions & Answers ---
+      Quiz quiz1 = new Quiz();
+      quiz1.setTitle("Java Basics Quiz");
+      quiz1.setDescription("Test your Java basics");
+      quiz1.setCreator(teacher1);
+      quiz1.setChapter(chapter1);
+      quizRepo.save(quiz1);
+
+      QuizQuestion q1 = new QuizQuestion();
+      q1.setStatement("What is the correct way to declare a variable in Java?");
+      q1.setQuiz(quiz1);
+      quizQuestionRepo.save(q1);
+
+      QuizAnswer a1 = new QuizAnswer();
+      a1.setAnswerText("int x = 5;");
+      a1.setCorrect(true);
+      a1.setQuestion(q1);
+
+      QuizAnswer a2 = new QuizAnswer();
+      a2.setAnswerText("x := 5");
+      a2.setCorrect(false);
+      a2.setQuestion(q1);
+
+      QuizAnswer a3 = new QuizAnswer();
+      a3.setAnswerText("declare int x = 5;");
+      a3.setCorrect(false);
+      a3.setQuestion(q1);
+
+      quizAnswerRepo.saveAll(List.of(a1, a2, a3));
+
+      QuizQuestion q2 = new QuizQuestion();
+      q2.setStatement("What is the result of 2 + 2 in Java?");
+      q2.setQuiz(quiz1);
+      quizQuestionRepo.save(q2);
+
+      QuizAnswer b1 = new QuizAnswer();
+      b1.setAnswerText("4");
+      b1.setCorrect(true);
+      b1.setQuestion(q2);
+
+      QuizAnswer b2 = new QuizAnswer();
+      b2.setAnswerText("22");
+      b2.setCorrect(false);
+      b2.setQuestion(q2);
+
+      quizAnswerRepo.saveAll(List.of(b1, b2));
+
+      // --- Exercises ---
+      Exercise ex1 = new Exercise();
+      ex1.setTitle("Hello World Exercise");
+      ex1.setDescription("Write a Java program that prints Hello World.");
+      ex1.setCreator(teacher1);
+      ex1.setChapter(chapter1);
+      ex1.setGeneralStatement("Please write, compile, and run a Java program that outputs 'Hello World'.");
+      exerciseRepo.save(ex1);
+
+      Exercise ex2 = new Exercise();
+      ex2.setTitle("Create a REST Controller");
+      ex2.setDescription("Implement a simple REST controller in Spring Boot.");
+      ex2.setCreator(teacher1);
+      ex2.setChapter(chapter3);
+      ex2.setGeneralStatement("Create a REST controller with at least one GET endpoint.");
+      exerciseRepo.save(ex2);
+
+      Exercise ex3 = new Exercise();
+      ex3.setTitle("Build a Webpage");
+      ex3.setDescription("Design a simple HTML page with a header and a paragraph.");
+      ex3.setCreator(teacher2);
+      ex3.setChapter(chapter5);
+      ex3.setGeneralStatement("Provide HTML code for a webpage with a main header and a paragraph.");
+      exerciseRepo.save(ex3);
+
+      // --- More students for diversity ---
+      for (int i = 1; i <= 5; i++) {
+        User s = new User();
+        s.setUsername("studentA" + i);
+        s.setPassword(passwordEncoder.encode("passwordA" + i));
+        s.setRole(UserRole.ROLE_STUDENT);
+        s.setEstablishment(etna);
+        s.setClassroom(classA);
+        s.setCreationDate(LocalDateTime.now());
+        userRepo.save(s);
+
+        User s2 = new User();
+        s2.setUsername("studentC" + i);
+        s2.setPassword(passwordEncoder.encode("passwordC" + i));
+        s2.setRole(UserRole.ROLE_STUDENT);
+        s2.setEstablishment(polytech);
+        s2.setClassroom(classC);
+        s2.setCreationDate(LocalDateTime.now());
+        userRepo.save(s2);
+      }
+
+      System.out.println(">>> DATABASE SEEDING COMPLETED <<<");
+    };
+  }
+}

@@ -39,7 +39,7 @@ class AddressServiceTest {
     user = new User();
     user.setId(1);
     user.setUsername("user");
-    user.setRole(UserRole.ROLE_USER);
+    user.setRole(UserRole.ROLE_STUDENT);
 
     admin = new User();
     admin.setId(2);
@@ -100,7 +100,7 @@ class AddressServiceTest {
     User otherUser = new User();
     otherUser.setId(999);
     otherUser.setUsername("other");
-    otherUser.setRole(UserRole.ROLE_USER);
+    otherUser.setRole(UserRole.ROLE_STUDENT);
 
     address.setUser(otherUser);
     when(addressRepository.findById(1L)).thenReturn(Optional.of(address));
@@ -164,7 +164,7 @@ class AddressServiceTest {
   void testUpdate_Forbidden() {
     User otherUser = new User();
     otherUser.setId(999);
-    otherUser.setRole(UserRole.ROLE_USER);
+    otherUser.setRole(UserRole.ROLE_STUDENT);
     address.setUser(otherUser);
 
     Map<String, Object> updates = Map.of("city", "Lyon");
@@ -198,7 +198,7 @@ class AddressServiceTest {
   void testDelete_Forbidden() {
     User otherUser = new User();
     otherUser.setId(999);
-    otherUser.setRole(UserRole.ROLE_USER);
+    otherUser.setRole(UserRole.ROLE_STUDENT);
     address.setUser(otherUser);
     when(addressRepository.findById(1L)).thenReturn(Optional.of(address));
     assertThrows(ForbiddenException.class, () -> addressService.delete(1L, user));

@@ -132,7 +132,7 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public Map<String, Boolean> deleteUser(int id, User currentUser) {
+  public void deleteUser(int id, User currentUser) {
     User targetUser = userRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
@@ -141,6 +141,5 @@ public class UserService implements IUserService {
     }
 
     userRepository.delete(targetUser);
-    return Map.of("success", true);
   }
 }

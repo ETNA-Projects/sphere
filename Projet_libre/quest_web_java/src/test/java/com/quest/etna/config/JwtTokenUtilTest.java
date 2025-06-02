@@ -21,7 +21,7 @@ class JwtTokenUtilTest {
     user.setId(123);
     user.setUsername("testuser");
     // Ajoute toujours le rôle si getAuthorities() dépend de user.getRole()
-    user.setRole(com.quest.etna.model.UserRole.ROLE_USER);
+    user.setRole(com.quest.etna.model.UserRole.ROLE_STUDENT);
   }
 
   @Test
@@ -67,7 +67,7 @@ class JwtTokenUtilTest {
     User fakeUser = new User();
     fakeUser.setId(999);
     fakeUser.setUsername("fake");
-    fakeUser.setRole(com.quest.etna.model.UserRole.ROLE_USER);
+    fakeUser.setRole(com.quest.etna.model.UserRole.ROLE_STUDENT);
 
     assertFalse(jwtTokenUtil.validateAccessToken(accessToken, fakeUser));
   }

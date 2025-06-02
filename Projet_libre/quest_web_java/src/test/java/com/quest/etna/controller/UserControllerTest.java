@@ -191,15 +191,13 @@ class UserControllerTest {
   void testDeleteUser_authenticated() {
     // Given
     when(authentication.getPrincipal()).thenReturn(mockUser);
-    Map<String, Boolean> deleteResult = Map.of("success", true);
-    when(userService.deleteUser(1, mockUser)).thenReturn(deleteResult);
+    doNothing().when(userService).deleteUser(1, mockUser);
 
     // When
     ResponseEntity<?> response = userController.deleteUser(1, authentication);
 
     // Then
     assertEquals(200, response.getStatusCode().value());
-    assertEquals(deleteResult, response.getBody());
     verify(userService).deleteUser(1, mockUser);
   }
 
@@ -207,7 +205,7 @@ class UserControllerTest {
   void testDeleteUser_notAuthenticated() {
     // Given
     when(authentication.getPrincipal()).thenReturn(null);
-    when(userService.deleteUser(1, null)).thenThrow(new NullPointerException("Not authenticated"));
+    doThrow(new NullPointerException("Not authenticated")).when(userService).deleteUser(1, null);
 
     // When / Then
     NullPointerException exception = assertThrows(NullPointerException.class, () -> {

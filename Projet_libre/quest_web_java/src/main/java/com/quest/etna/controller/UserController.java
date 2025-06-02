@@ -52,6 +52,7 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable int id, Authentication auth) {
-        return ResponseEntity.ok(userService.deleteUser(id, (User) auth.getPrincipal()));
+        userService.deleteUser(id, (User) auth.getPrincipal());
+        return ResponseEntity.noContent().build();
     }
 }

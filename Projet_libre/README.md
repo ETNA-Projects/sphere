@@ -109,6 +109,9 @@ cd quest_web_java
 # Compilation
 ./mvnw clean package -DskipTests
 
+# Lancement en mode développement
+./mvnw spring-boot:run
+
 # Lancement
 java -jar target/quest_web-0.0.1-SNAPSHOT.jar
 ```
