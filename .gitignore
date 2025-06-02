@@ -27,6 +27,7 @@ replay_pid*
 .vscode/
 .scannerwork/
 .DS_Store
+*.env
 
 # Ignore all .gitignore except root one
 .gitignore
@@ -39,4 +40,6 @@ logs/
 node_modules/
 # .next
 .next/
+# pycache
+__pycache__/
 
