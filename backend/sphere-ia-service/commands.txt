@@ -1,0 +1,8 @@
+# 1. Créer l’environnement virtuel (remplace "venv" si tu veux un autre nom)
+python3 -m venv venv
+
+# 2. Activer l’environnement
+source venv/bin/activate
+
+# 3. Installer les dépendances
+pip install -r requirements.txt
