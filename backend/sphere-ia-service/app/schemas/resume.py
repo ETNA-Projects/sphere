@@ -1,4 +1,4 @@
 from pydantic import BaseModel
 
-class ResumeResponse(BaseModel):
+class ResumeSchema(BaseModel):
     summary: str

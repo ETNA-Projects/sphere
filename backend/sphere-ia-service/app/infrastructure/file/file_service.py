@@ -1,8 +1,7 @@
 # app/infrastructure/file_service.py
 from fastapi import UploadFile, HTTPException
 import fitz  # alias de PyMuPDF
-
-MAX_FILE_SIZE = 100 * 1024 * 1024  # 10 Mo
+from app.utils.constants import MAX_FILE_SIZE
 
 async def extract_text_from_file(file: UploadFile) -> str:
     content = await file.read()

@@ -18,4 +18,5 @@ pytest-timeout
 pytest-mock
 pytest-env
 pytest-timeout
+coverage
 pydantic-settings
