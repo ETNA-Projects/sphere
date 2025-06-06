@@ -1,0 +1,33 @@
+# Tests core
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+pytest-xdist>=3.3.0
+
+# HTTP testing
+httpx>=0.24.0
+pytest-httpx>=0.21.0
+
+# Performance testing
+pytest-benchmark>=4.0.0
+locust>=2.15.0
+
+# Test data generation
+factory-boy>=3.3.0
+faker>=19.0.0
+
+# Mocking
+responses>=0.23.0
+freezegun>=1.2.0
+
+# FastAPI testing
+fastapi[all]>=0.100.0
+
+# PDF testing
+PyPDF2>=3.0.0
+
+# Utilities
+pytest-sugar>=0.9.7
+pytest-clarity>=1.0.1
+pytest-html>=3.2.0
