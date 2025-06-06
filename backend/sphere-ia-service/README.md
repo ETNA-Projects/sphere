@@ -54,6 +54,14 @@ sphere-ai-service/
 └── .gitignore                      # Fichiers exclus du versioning
 ```
 
+### 🗂️ Afficher l'architecture du projet
+
+Pour visualiser rapidement la structure du code source sans les dossiers inutiles
+
+```bash
+tree -I '__pycache__|venv|htmlcov'
+```
+
 ## 🛠️ Installation & Lancement
 
 ### 1. Installer les dépendances
