@@ -19,6 +19,6 @@ func main() {
     router.GET("/files", handlers.ListHandler(minioClient, cfg.Bucket))
     router.GET("/download/:filename", handlers.DownloadHandler(minioClient, cfg.Bucket))
 
-    log.Println("✅ Serveur démarré sur :8080")
-    router.Run(":8080")
+    log.Println("✅ Serveur démarré sur :8081")
+    router.Run(":8081")
 }
