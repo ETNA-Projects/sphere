@@ -35,7 +35,7 @@ public class SecurityConfig {
         .csrf(csrf -> csrf.disable())
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("/register", "/authenticate",
-                "/auth/refresh")
+                "/auth/refresh", "/api/resume")
             .permitAll()
             .anyRequest().authenticated())
         .exceptionHandling(ex -> ex
