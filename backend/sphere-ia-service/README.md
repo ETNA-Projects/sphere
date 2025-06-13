@@ -78,6 +78,10 @@ OPENAI_API_KEY={votre token}
 
 ### 3. Lancer l'application FastAPI
 
+```
+python -m uvicorn main:app --reload
+```
+
 Le service sera disponible sur :
 📍 [http://localhost:8000](http://localhost:8000)
 
