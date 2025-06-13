@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { User, Users } from "lucide-react";
+import { User, Users, FileText } from "lucide-react";
 import { isAdmin } from "@/lib/roles";
 import { WEB_ROUTES } from "@/constants/routes";
 import type { UserDto } from "@/dto/user.dto";
@@ -26,6 +26,13 @@ export function NavTabs({ user, pathname }: NavTabsProps) {
       href: WEB_ROUTES.USERS,
       icon: Users,
       current: pathname === WEB_ROUTES.USERS,
+      show: true,
+    },
+    {
+      name: "Résumé",
+      href: "/resume",
+      icon: FileText,
+      current: pathname === "/resume",
       show: true,
     },
   ];
