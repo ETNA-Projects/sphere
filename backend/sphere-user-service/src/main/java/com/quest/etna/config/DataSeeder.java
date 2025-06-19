@@ -21,14 +21,10 @@ public class DataSeeder {
       ChapterRepository chapterRepo,
       ContentRepository contentRepo,
       DocumentRepository documentRepo,
-      QuizRepository quizRepo,
-      QuizQuestionRepository quizQuestionRepo,
-      QuizAnswerRepository quizAnswerRepo,
       ExerciseRepository exerciseRepo,
       PasswordEncoder passwordEncoder) {
     return args -> {
 
-      // Vérifier si les données existent déjà
       if (userRepo.findByUsername("teacher1").isPresent()) {
         System.out.println(">>> DATABASE ALREADY SEEDED - SKIPPING <<<");
         return;
@@ -61,8 +57,8 @@ public class DataSeeder {
       classC.setEstablishment(polytech);
       classroomRepo.save(classC);
 
-      // --- Teachers & Students ---
-      User teacher1 = new User();
+      // --- Teachers ---
+      Teacher teacher1 = new Teacher();
       teacher1.setUsername("teacher1");
       teacher1.setPassword(passwordEncoder.encode("password1"));
       teacher1.setRole(UserRole.ROLE_TEACHER);
@@ -71,7 +67,7 @@ public class DataSeeder {
       teacher1.setCreationDate(LocalDateTime.now());
       userRepo.save(teacher1);
 
-      User teacher2 = new User();
+      Teacher teacher2 = new Teacher();
       teacher2.setUsername("teacher2");
       teacher2.setPassword(passwordEncoder.encode("password2"));
       teacher2.setRole(UserRole.ROLE_TEACHER);
@@ -80,7 +76,8 @@ public class DataSeeder {
       teacher2.setCreationDate(LocalDateTime.now());
       userRepo.save(teacher2);
 
-      User student1 = new User();
+      // --- Students ---
+      Student student1 = new Student();
       student1.setUsername("student1");
       student1.setPassword(passwordEncoder.encode("password3"));
       student1.setRole(UserRole.ROLE_STUDENT);
@@ -89,7 +86,7 @@ public class DataSeeder {
       student1.setCreationDate(LocalDateTime.now());
       userRepo.save(student1);
 
-      User student2 = new User();
+      Student student2 = new Student();
       student2.setUsername("student2");
       student2.setPassword(passwordEncoder.encode("password4"));
       student2.setRole(UserRole.ROLE_STUDENT);
@@ -98,7 +95,7 @@ public class DataSeeder {
       student2.setCreationDate(LocalDateTime.now());
       userRepo.save(student2);
 
-      User student3 = new User();
+      Student student3 = new Student();
       student3.setUsername("student3");
       student3.setPassword(passwordEncoder.encode("password5"));
       student3.setRole(UserRole.ROLE_STUDENT);
@@ -117,19 +114,19 @@ public class DataSeeder {
       Course course1 = new Course();
       course1.setCourseName("Java Basics");
       course1.setClassroom(classA);
-      course1.setCreator(teacher1);
+      course1.setTeacher(teacher1);
       courseRepo.save(course1);
 
       Course course2 = new Course();
       course2.setCourseName("Spring Boot");
       course2.setClassroom(classB);
-      course2.setCreator(teacher1);
+      course2.setTeacher(teacher1);
       courseRepo.save(course2);
 
       Course course3 = new Course();
       course3.setCourseName("Web Development");
       course3.setClassroom(classC);
-      course3.setCreator(teacher2);
+      course3.setTeacher(teacher2);
       courseRepo.save(course3);
 
       // --- Chapters ---
@@ -191,60 +188,30 @@ public class DataSeeder {
       doc3.setStorageUrl("https://example.com/html-reference.pdf");
       documentRepo.save(doc3);
 
-      // --- Quiz with Questions & Answers ---
+      // --- Quiz, Resume, Exercise (Content IA) ---
       Quiz quiz1 = new Quiz();
       quiz1.setTitle("Java Basics Quiz");
       quiz1.setDescription("Test your Java basics");
       quiz1.setCreator(teacher1);
       quiz1.setChapter(chapter1);
-      quizRepo.save(quiz1);
+      quiz1.setContentData("{\"questions\":[],\"metadata\":{}}");
+      contentRepo.save(quiz1);
 
-      QuizQuestion q1 = new QuizQuestion();
-      q1.setStatement("What is the correct way to declare a variable in Java?");
-      q1.setQuiz(quiz1);
-      quizQuestionRepo.save(q1);
+      Resume resume1 = new Resume();
+      resume1.setTitle("Java OOP Resume");
+      resume1.setDescription("Résumé sur la POO en Java");
+      resume1.setCreator(teacher1);
+      resume1.setChapter(chapter2);
+      resume1.setContentData("{\"summary\":\"La programmation orientée objet...\"}");
+      contentRepo.save(resume1);
 
-      QuizAnswer a1 = new QuizAnswer();
-      a1.setAnswerText("int x = 5;");
-      a1.setCorrect(true);
-      a1.setQuestion(q1);
-
-      QuizAnswer a2 = new QuizAnswer();
-      a2.setAnswerText("x := 5");
-      a2.setCorrect(false);
-      a2.setQuestion(q1);
-
-      QuizAnswer a3 = new QuizAnswer();
-      a3.setAnswerText("declare int x = 5;");
-      a3.setCorrect(false);
-      a3.setQuestion(q1);
-
-      quizAnswerRepo.saveAll(List.of(a1, a2, a3));
-
-      QuizQuestion q2 = new QuizQuestion();
-      q2.setStatement("What is the result of 2 + 2 in Java?");
-      q2.setQuiz(quiz1);
-      quizQuestionRepo.save(q2);
-
-      QuizAnswer b1 = new QuizAnswer();
-      b1.setAnswerText("4");
-      b1.setCorrect(true);
-      b1.setQuestion(q2);
-
-      QuizAnswer b2 = new QuizAnswer();
-      b2.setAnswerText("22");
-      b2.setCorrect(false);
-      b2.setQuestion(q2);
-
-      quizAnswerRepo.saveAll(List.of(b1, b2));
-
-      // --- Exercises ---
       Exercise ex1 = new Exercise();
       ex1.setTitle("Hello World Exercise");
       ex1.setDescription("Write a Java program that prints Hello World.");
       ex1.setCreator(teacher1);
       ex1.setChapter(chapter1);
       ex1.setGeneralStatement("Please write, compile, and run a Java program that outputs 'Hello World'.");
+      ex1.setContentData("{\"starterCode\":\"public class Main { public static void main(String[] args) { } }\"}");
       exerciseRepo.save(ex1);
 
       Exercise ex2 = new Exercise();
@@ -253,6 +220,7 @@ public class DataSeeder {
       ex2.setCreator(teacher1);
       ex2.setChapter(chapter3);
       ex2.setGeneralStatement("Create a REST controller with at least one GET endpoint.");
+      ex2.setContentData("{\"starterCode\":\"@RestController public class MyController { }\"}");
       exerciseRepo.save(ex2);
 
       Exercise ex3 = new Exercise();
@@ -261,11 +229,12 @@ public class DataSeeder {
       ex3.setCreator(teacher2);
       ex3.setChapter(chapter5);
       ex3.setGeneralStatement("Provide HTML code for a webpage with a main header and a paragraph.");
+      ex3.setContentData("{\"starterCode\":\"<html><body></body></html>\"}");
       exerciseRepo.save(ex3);
 
       // --- More students for diversity ---
       for (int i = 1; i <= 5; i++) {
-        User s = new User();
+        Student s = new Student();
         s.setUsername("studentA" + i);
         s.setPassword(passwordEncoder.encode("passwordA" + i));
         s.setRole(UserRole.ROLE_STUDENT);
@@ -274,7 +243,7 @@ public class DataSeeder {
         s.setCreationDate(LocalDateTime.now());
         userRepo.save(s);
 
-        User s2 = new User();
+        Student s2 = new Student();
         s2.setUsername("studentC" + i);
         s2.setPassword(passwordEncoder.encode("passwordC" + i));
         s2.setRole(UserRole.ROLE_STUDENT);
@@ -283,6 +252,14 @@ public class DataSeeder {
         s2.setCreationDate(LocalDateTime.now());
         userRepo.save(s2);
       }
+
+      // --- Admin ---
+      Admin admin = new Admin();
+      admin.setUsername("admin");
+      admin.setPassword(passwordEncoder.encode("adminpass"));
+      admin.setRole(UserRole.ROLE_ADMIN);
+      admin.setCreationDate(LocalDateTime.now());
+      userRepo.save(admin);
 
       System.out.println(">>> DATABASE SEEDING COMPLETED <<<");
     };

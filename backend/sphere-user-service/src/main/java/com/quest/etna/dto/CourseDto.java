@@ -13,18 +13,18 @@ public class CourseDto {
   @JsonProperty("classroomId")
   private int classroomId;
 
-  @JsonProperty("creatorId")
-  private Integer creatorId;
+  @JsonProperty("teacherId")
+  private Integer teacherId;
 
   // Constructeurs
   public CourseDto() {
   }
 
-  public CourseDto(int id, String courseName, int classroomId, Integer creatorId) {
+  public CourseDto(int id, String courseName, int classroomId, Integer teacherId) {
     this.id = id;
     this.courseName = courseName;
     this.classroomId = classroomId;
-    this.creatorId = creatorId;
+    this.teacherId = teacherId;
   }
 
   // Getters et Setters
@@ -52,11 +52,11 @@ public class CourseDto {
     this.classroomId = classroomId;
   }
 
-  public Integer getCreatorId() {
-    return creatorId;
+  public Integer getTeacherId() {
+    return teacherId;
   }
 
-  public void setCreatorId(Integer creatorId) {
-    this.creatorId = creatorId;
+  public void setTeacherId(Integer teacherId) {
+    this.teacherId = teacherId;
   }
 }

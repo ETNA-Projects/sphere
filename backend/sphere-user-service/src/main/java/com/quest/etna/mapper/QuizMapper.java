@@ -19,6 +19,5 @@ public interface QuizMapper {
   // QuizDto -> Quiz
   @Mapping(target = "chapter", ignore = true)
   @Mapping(target = "creator", ignore = true)
-  @Mapping(target = "questions", ignore = true)
   Quiz toQuiz(QuizDto quizDto);
 }

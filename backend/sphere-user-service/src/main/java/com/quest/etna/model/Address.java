@@ -1,41 +1,29 @@
 package com.quest.etna.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "address")
 public class Address {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
-    @NotBlank
-    @Size(max = 100)
-    @Column(nullable = false, length = 100)
+    @Column(length = 100)
     private String street;
 
-    @NotBlank
-    @Size(max = 30)
-    @Column(nullable = false, length = 30)
+    @Column(length = 30)
     private String postalCode;
 
-    @NotBlank
-    @Size(max = 50)
-    @Column(nullable = false, length = 50)
+    @Column(length = 50)
     private String city;
 
-    @NotBlank
-    @Size(max = 50)
-    @Column(nullable = false, length = 50)
+    @Column(length = 50)
     private String country;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "user_id")
     private User user;
 
     @Column(name = "creation_date")
@@ -54,11 +42,11 @@ public class Address {
         this.updatedDate = LocalDateTime.now();
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

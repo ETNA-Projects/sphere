@@ -8,20 +8,23 @@ import java.util.List;
 public class Establishment {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
 
   @Column(nullable = false, length = 255)
   private String name;
 
-  @OneToMany(mappedBy = "establishment", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  private List<Classroom> classes;
+  @OneToMany(mappedBy = "establishment")
+  private List<Classroom> classrooms;
+
+  @OneToMany(mappedBy = "establishment")
+  private List<User> users;
 
   // Getters and setters
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
@@ -34,10 +37,18 @@ public class Establishment {
   }
 
   public List<Classroom> getClasses() {
-    return classes;
+    return classrooms;
   }
 
-  public void setClasses(List<Classroom> classes) {
-    this.classes = classes;
+  public void setClasses(List<Classroom> classrooms) {
+    this.classrooms = classrooms;
+  }
+
+  public List<User> getUsers() {
+    return users;
+  }
+
+  public void setUsers(List<User> users) {
+    this.users = users;
   }
 }

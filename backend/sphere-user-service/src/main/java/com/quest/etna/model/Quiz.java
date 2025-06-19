@@ -1,22 +1,20 @@
 package com.quest.etna.model;
 
 import jakarta.persistence.*;
-import java.util.List;
 
 @Entity
 @Table(name = "quiz")
 public class Quiz extends Content {
-  @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  private List<QuizQuestion> questions;
 
-  // Add quiz-specific attributes if needed
+  @Lob
+  @Column(name = "content_data", columnDefinition = "TEXT")
+  private String contentData; // Stockage JSONB sous forme de String
 
-  // Getters and setters
-  public List<QuizQuestion> getQuestions() {
-    return questions;
+  public String getContentData() {
+    return contentData;
   }
 
-  public void setQuestions(List<QuizQuestion> questions) {
-    this.questions = questions;
+  public void setContentData(String contentData) {
+    this.contentData = contentData;
   }
 }

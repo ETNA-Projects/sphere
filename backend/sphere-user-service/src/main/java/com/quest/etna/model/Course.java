@@ -8,28 +8,28 @@ import java.util.List;
 public class Course {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
 
   @Column(name = "course_name", nullable = false, length = 255)
   private String courseName;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "classroom_id", nullable = false)
+  @ManyToOne
+  @JoinColumn(name = "classroom_id")
   private Classroom classroom;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "creator_id")
-  private User creator;
+  @ManyToOne
+  @JoinColumn(name = "teacher_id")
+  private Teacher teacher;
 
-  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "course")
   private List<Chapter> chapters;
 
   // Getters and setters
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
@@ -49,12 +49,12 @@ public class Course {
     this.classroom = classroom;
   }
 
-  public User getCreator() {
-    return creator;
+  public Teacher getTeacher() {
+    return teacher;
   }
 
-  public void setCreator(User creator) {
-    this.creator = creator;
+  public void setTeacher(Teacher teacher) {
+    this.teacher = teacher;
   }
 
   public List<Chapter> getChapters() {

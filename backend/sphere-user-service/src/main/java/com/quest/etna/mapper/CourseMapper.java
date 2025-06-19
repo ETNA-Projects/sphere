@@ -13,12 +13,12 @@ public interface CourseMapper {
 
   // Course -> CourseDto
   @Mapping(target = "classroomId", source = "classroom.id")
-  @Mapping(target = "creatorId", source = "creator.id")
+  @Mapping(target = "teacherId", source = "teacher.id")
   CourseDto toCourseDto(Course course);
 
   // CourseDto -> Course
   @Mapping(target = "classroom", ignore = true)
-  @Mapping(target = "creator", ignore = true)
+  @Mapping(target = "teacher", ignore = true)
   @Mapping(target = "chapters", ignore = true)
   Course toCourse(CourseDto courseDto);
 }

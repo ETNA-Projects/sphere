@@ -8,31 +8,31 @@ import java.util.List;
 public class Classroom {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
 
   @Column(name = "class_name", nullable = false, length = 100)
   private String className;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "establishment_id", nullable = false)
+  @ManyToOne
+  @JoinColumn(name = "establishment_id")
   private Establishment establishment;
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @ManyToOne
   @JoinColumn(name = "main_teacher_id")
-  private User mainTeacher;
+  private Teacher mainTeacher;
 
-  @OneToMany(mappedBy = "classroom", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "classroom")
+  private List<Student> students;
+
+  @OneToMany(mappedBy = "classroom")
   private List<Course> courses;
 
-  @OneToMany(mappedBy = "classroom", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  private List<User> users;
-
   // Getters and setters
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
@@ -52,12 +52,20 @@ public class Classroom {
     this.establishment = establishment;
   }
 
-  public User getMainTeacher() {
+  public Teacher getMainTeacher() {
     return mainTeacher;
   }
 
-  public void setMainTeacher(User mainTeacher) {
+  public void setMainTeacher(Teacher mainTeacher) {
     this.mainTeacher = mainTeacher;
+  }
+
+  public List<Student> getStudents() {
+    return students;
+  }
+
+  public void setStudents(List<Student> students) {
+    this.students = students;
   }
 
   public List<Course> getCourses() {
@@ -66,13 +74,5 @@ public class Classroom {
 
   public void setCourses(List<Course> courses) {
     this.courses = courses;
-  }
-
-  public List<User> getUsers() {
-    return users;
-  }
-
-  public void setUsers(List<User> users) {
-    this.users = users;
   }
 }

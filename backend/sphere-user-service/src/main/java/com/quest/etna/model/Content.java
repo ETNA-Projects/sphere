@@ -2,6 +2,7 @@ package com.quest.etna.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "content")
@@ -9,7 +10,7 @@ import java.time.LocalDateTime;
 public abstract class Content {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
 
   @Column(nullable = false, length = 255)
   private String title;
@@ -17,23 +18,23 @@ public abstract class Content {
   @Column(length = 1024)
   private String description;
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @ManyToOne
   @JoinColumn(name = "creator_id")
   private User creator;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "chapter_id", nullable = false)
+  @ManyToOne
+  @JoinColumn(name = "chapter_id")
   private Chapter chapter;
 
   @Column(name = "created_at")
   private LocalDateTime createdAt;
 
   // Getters and setters
-  public int getId() {
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 

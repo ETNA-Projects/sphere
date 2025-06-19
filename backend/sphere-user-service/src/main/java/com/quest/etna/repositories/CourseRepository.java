@@ -11,7 +11,7 @@ public interface CourseRepository extends JpaRepository<Course, Integer> {
 
   List<Course> findByClassroomId(int classroomId);
 
-  List<Course> findByCreatorId(int creatorId);
+  List<Course> findByTeacherId(int teacherId);
 
   List<Course> findByCourseNameContainingIgnoreCase(String courseName);
 }

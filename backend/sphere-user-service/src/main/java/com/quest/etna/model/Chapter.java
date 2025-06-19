@@ -9,26 +9,26 @@ import java.util.Objects;
 public class Chapter {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int id;
+  private Integer id;
 
   @Column(name = "chapter_name", nullable = false, length = 255)
   private String chapterName;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "course_id", nullable = false)
+  @ManyToOne
+  @JoinColumn(name = "course_id")
   private Course course;
 
-  @OneToMany(mappedBy = "chapter", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  private List<Content> contents;
-
-  @OneToMany(mappedBy = "chapter", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "chapter")
   private List<Document> documents;
 
-  public int getId() {
+  @OneToMany(mappedBy = "chapter")
+  private List<Content> contents;
+
+  public Integer getId() {
     return id;
   }
 
-  public void setId(int id) {
+  public void setId(Integer id) {
     this.id = id;
   }
 
@@ -82,7 +82,7 @@ public class Chapter {
     if (o == null || getClass() != o.getClass())
       return false;
     Chapter chapter = (Chapter) o;
-    return id == chapter.id && Objects.equals(chapterName, chapter.chapterName)
+    return Objects.equals(id, chapter.id) && Objects.equals(chapterName, chapter.chapterName)
         && Objects.equals(course, chapter.course) && Objects.equals(contents, chapter.contents)
         && Objects.equals(documents, chapter.documents);
   }

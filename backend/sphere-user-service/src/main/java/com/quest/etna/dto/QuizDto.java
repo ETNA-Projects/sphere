@@ -24,9 +24,6 @@ public class QuizDto {
   @JsonProperty("createdAt")
   private LocalDateTime createdAt;
 
-  @JsonProperty("questions")
-  private List<QuizQuestionDto> questions;
-
   // Constructeurs
   public QuizDto() {
   }
@@ -78,13 +75,5 @@ public class QuizDto {
 
   public void setCreatedAt(LocalDateTime createdAt) {
     this.createdAt = createdAt;
-  }
-
-  public List<QuizQuestionDto> getQuestions() {
-    return questions;
-  }
-
-  public void setQuestions(List<QuizQuestionDto> questions) {
-    this.questions = questions;
   }
 }
