@@ -34,9 +34,10 @@ public class SecurityConfig {
         .cors(cors -> cors.configurationSource(corsConfigurationSource()))
         .csrf(csrf -> csrf.disable())
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/register", "/authenticate",
-                "/auth/refresh", "/api/resume")
+            .requestMatchers("/register", "/authenticate", "/auth/refresh")
             .permitAll()
+            .requestMatchers("/api/resume", "/api/quiz")
+            .authenticated()
             .anyRequest().authenticated())
         .exceptionHandling(ex -> ex
             .authenticationEntryPoint(jwtAuthEntryPoint))

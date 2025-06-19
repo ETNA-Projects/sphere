@@ -14,6 +14,9 @@ export async function sendResumeFile(file: File, lang: string = "fr") {
     });
 
     if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error("Vous devez être connecté pour utiliser cette fonctionnalité.");
+      }
       const error = await res.json().catch(() => ({ message: "Erreur serveur" }));
       throw new Error(error.message || "Erreur serveur");
     }

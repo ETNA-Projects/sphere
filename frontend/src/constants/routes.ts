@@ -24,4 +24,6 @@ export const WEB_ROUTES = {
   PROFILE: "/profile",
   USERS: "/users",
   USER_DETAIL: (id: number | string) => `/users/${id}`,
+  QUIZ: "/quiz",
+  RESUME: "/resume",
 };
