@@ -1,5 +1,10 @@
 package com.quest.etna.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.quest.etna.model.Quiz;
+import com.quest.etna.model.User;
+import com.quest.etna.repositories.QuizRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpEntity;
@@ -13,6 +18,8 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.Map;
 
 @Service
@@ -24,9 +31,12 @@ public class QuizGenerationService {
     @Value("${storage.service.url}")
     private String storageServiceUrl;
 
+    @Autowired
+    private QuizRepository quizRepository;
+
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public Map<String, Object> generateQuiz(MultipartFile file, String language) throws IOException {
+    public Map<String, Object> generateQuiz(MultipartFile file, String language, User creator) throws IOException {
         // 1. Upload file to storage service
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
@@ -71,6 +81,21 @@ public class QuizGenerationService {
             throw new RuntimeException("Erreur lors de la génération du quiz: " + aiResponse.getBody());
         }
 
-        return aiResponse.getBody();
+        // 3. Sauvegarder le quiz en base
+        ObjectMapper mapper = new ObjectMapper();
+        String quizJson = mapper.writeValueAsString(aiResponse.getBody());
+
+        Quiz quiz = new Quiz();
+        quiz.setContentData(quizJson);
+        quiz.setCreator(creator);
+        quiz.setTitle(file.getOriginalFilename());
+        quiz.setCreatedAt(LocalDateTime.now());
+        quiz = quizRepository.save(quiz);
+
+        // 4. Retourner l'id et le JSON du quiz
+        Map<String, Object> result = new HashMap<>();
+        result.put("quizId", quiz.getId());
+        result.put("quiz", aiResponse.getBody());
+        return result;
     }
 } 

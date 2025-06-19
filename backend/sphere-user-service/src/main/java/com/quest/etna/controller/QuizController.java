@@ -2,6 +2,7 @@ package com.quest.etna.controller;
 
 import com.quest.etna.dto.QuizDto;
 import com.quest.etna.model.User;
+import com.quest.etna.model.Quiz;
 import com.quest.etna.service.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

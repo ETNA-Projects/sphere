@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { sendQuizFile } from "@/services/quiz.service";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 interface QuizQuestion {
   question: string;
@@ -12,13 +13,15 @@ interface QuizQuestion {
 
 interface QuizResult {
   questions: QuizQuestion[];
+  quizId: number;
 }
 
 export default function QuizPage() {
   const [file, setFile] = useState<File | null>(null);
-  const [result, setResult] = useState<QuizResult | null>(null);
+  const [quizId, setQuizId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [lang, setLang] = useState("fr");
+  const router = useRouter();
 
   const handleSubmit = async () => {
     if (!file) {
@@ -28,7 +31,7 @@ export default function QuizPage() {
     setIsLoading(true);
     try {
       const res = await sendQuizFile(file, lang);
-      setResult(res);
+      setQuizId(res.quizId);
       toast.success("Quiz généré avec succès");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Une erreur est survenue");
@@ -69,20 +72,15 @@ export default function QuizPage() {
           {isLoading ? "Génération en cours..." : "Générer le quiz"}
         </button>
       </div>
-      {result && (
-        <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-          <h3 className="text-lg font-semibold mb-4">Quiz généré</h3>
-          {result.questions.map((q, idx) => (
-            <div key={idx} className="mb-6">
-              <div className="font-medium mb-2">{idx + 1}. {q.question}</div>
-              <ul className="list-disc ml-6 mb-1">
-                {q.choices.map((choice, i) => (
-                  <li key={i}>{choice}</li>
-                ))}
-              </ul>
-              <div className="text-green-700 text-sm">Réponse : {q.answer}</div>
-            </div>
-          ))}
+      {quizId && (
+        <div className="mt-8 p-4 bg-gray-50 rounded-lg text-center">
+          <h3 className="text-lg font-semibold mb-4">Quiz généré !</h3>
+          <button
+            className="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+            onClick={() => router.push(`/quiz/${quizId}`)}
+          >
+            Commencer le quiz interactif
+          </button>
         </div>
       )}
     </div>

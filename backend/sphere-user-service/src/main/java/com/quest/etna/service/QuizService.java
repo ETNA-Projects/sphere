@@ -84,4 +84,11 @@ public class QuizService implements IQuizService {
         .map(quizMapper::toQuizDto)
         .collect(Collectors.toList());
   }
+
+  public Quiz getQuizEntityById(int id, User user) {
+    Quiz quiz = quizRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Quiz not found with id: " + id));
+    // Optionnel : vérifier que l'utilisateur a le droit d'accéder à ce quiz
+    return quiz;
+  }
 }
