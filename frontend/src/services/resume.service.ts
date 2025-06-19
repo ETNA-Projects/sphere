@@ -3,13 +3,17 @@ export async function sendResumeFile(file: File, lang: string = "fr") {
   formData.append("file", file);
   formData.append("language", lang);
 
+  // Récupère le token du localStorage
+  const accessToken = localStorage.getItem("access_token");
+
   try {
-    const res = await fetch("http://127.0.0.1:8090/api/resume", {
+    const res = await fetch("/api/resume", {
       method: "POST",
       body: formData,
       credentials: "include",
       headers: {
         "Accept": "application/json",
+        ...(accessToken ? { "x-access-token": accessToken } : {}),
       },
     });
 
