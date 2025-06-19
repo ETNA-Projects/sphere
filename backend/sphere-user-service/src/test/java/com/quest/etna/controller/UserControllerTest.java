@@ -197,7 +197,7 @@ class UserControllerTest {
     ResponseEntity<?> response = userController.deleteUser(1, authentication);
 
     // Then
-    assertEquals(200, response.getStatusCode().value());
+    assertEquals(204, response.getStatusCode().value());
     verify(userService).deleteUser(1, mockUser);
   }
 

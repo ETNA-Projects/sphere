@@ -19,13 +19,18 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 public class ResumeService {
 
     private final RestTemplate restTemplate;
-    private final String storageServiceUrl = "http://localhost:8081";
-    private final String aiServiceUrl = "http://127.0.0.1:8000";
+
+    @Value("${ia.service.url}")
+    private String iaServiceUrl;
+
+    @Value("${storage.service.url}")
+    private String storageServiceUrl;
 
     @Autowired
     private StorageClient storageClient;
@@ -52,10 +57,9 @@ public class ResumeService {
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
         ResponseEntity<String> storageResponse = restTemplate.postForEntity(
-            storageServiceUrl + "/upload",
-            requestEntity,
-            String.class
-        );
+                storageServiceUrl + "/upload",
+                requestEntity,
+                String.class);
 
         if (storageResponse.getStatusCode() != HttpStatus.OK) {
             throw new RuntimeException("Erreur lors de l'upload du fichier: " + storageResponse.getBody());
@@ -75,10 +79,9 @@ public class ResumeService {
 
         requestEntity = new HttpEntity<>(body, headers);
         ResponseEntity<Map> aiResponse = restTemplate.postForEntity(
-            aiServiceUrl + "/api/v1/resume/?lang=" + language,
-            requestEntity,
-            Map.class
-        );
+                iaServiceUrl + "/api/v1/resume/?lang=" + language,
+                requestEntity,
+                Map.class);
 
         if (aiResponse.getStatusCode() != HttpStatus.OK) {
             throw new RuntimeException("Erreur lors du traitement du CV: " + aiResponse.getBody());
@@ -94,4 +97,4 @@ public class ResumeService {
 
         return resume;
     }
-} 
+}

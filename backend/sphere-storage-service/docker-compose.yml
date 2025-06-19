@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  storage-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sphere-storage-api
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    depends_on:
+      - minio
+
+  minio:
+    image: minio/minio
+    container_name: minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"   # API MinIO
+      - "9001:9001"   # Console Web UI
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin
+    volumes:
+      - minio-data:/data
+
+volumes:
+  minio-data:

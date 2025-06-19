@@ -6,3 +6,12 @@ source venv/bin/activate
 
 # 3. Installer les dépendances
 pip install -r requirements-dev.txt
+
+# 4. Lancer l'application FastAPI
+python -m uvicorn main:app --reload
+
+# 5. Lancer les tests
+pytest
+
+# 6. Lancer la documentation Swagger
+http://localhost:8000/docs
