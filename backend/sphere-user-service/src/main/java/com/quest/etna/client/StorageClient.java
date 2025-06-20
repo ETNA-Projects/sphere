@@ -9,6 +9,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.core.io.ByteArrayResource;
 
 @Component
 public class StorageClient {
@@ -34,6 +35,24 @@ public class StorageClient {
             return restTemplate.postForObject(storageServiceUrl + "/upload", requestEntity, String.class);
         } catch (Exception e) {
             throw new RuntimeException("Erreur lors de l'upload du fichier: " + e.getMessage());
+        }
+    }
+
+    public String uploadGeneratedPdf(byte[] pdfBytes, String filename) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+        body.add("file", new ByteArrayResource(pdfBytes) {
+            @Override
+            public String getFilename() {
+                return filename;
+            }
+        });
+        HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
+        try {
+            return restTemplate.postForObject(storageServiceUrl + "/upload", requestEntity, String.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Erreur lors de l'upload du PDF généré: " + e.getMessage());
         }
     }
 } 

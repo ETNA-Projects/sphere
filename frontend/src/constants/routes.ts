@@ -78,4 +78,7 @@ export const WEB_ROUTES = {
     CREATE: "/courses/create",
     DETAIL: (id: number | string) => `/courses/${id}`,
   },
+  QUIZ: "/quiz",
+  RESUME: "/resume",
+  EXERCISE: "/exercises",
 };

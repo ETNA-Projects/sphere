@@ -1,30 +1,37 @@
-import { API_ROUTES } from "@/constants/routes";
-import api from "./api";
-import type { QuizDto } from "@/dto/quiz.dto";
-import type { CreateQuizRequest, UpdateQuizRequest } from "@/dto/quiz.dto";
+export async function sendQuizFile(file: File, lang: string = "fr") {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("language", lang);
 
-export const quizService = {
-  async getAll(): Promise<QuizDto[]> {
-    const response = await api.get<QuizDto[]>(API_ROUTES.QUIZ.BASE);
-    return response.data;
-  },
+  // Récupère le token du localStorage
+  const accessToken = localStorage.getItem("access_token");
 
-  async getById(id: number): Promise<QuizDto> {
-    const response = await api.get<QuizDto>(API_ROUTES.QUIZ.DETAIL(id));
-    return response.data;
-  },
+  try {
+    const res = await fetch("/api/quiz", {
+      method: "POST",
+      body: formData,
+      credentials: "include",
+      headers: {
+        Accept: "application/json",
+        ...(accessToken ? { "x-access-token": accessToken } : {}),
+      },
+    });
 
-  async create(data: CreateQuizRequest): Promise<QuizDto> {
-    const response = await api.post<QuizDto>(API_ROUTES.QUIZ.BASE, data);
-    return response.data;
-  },
+    if (!res.ok) {
+      if (res.status === 401) {
+        throw new Error(
+          "Vous devez être connecté pour utiliser cette fonctionnalité."
+        );
+      }
+      const error = await res
+        .json()
+        .catch(() => ({ message: "Erreur serveur" }));
+      throw new Error(error.message || "Erreur serveur");
+    }
 
-  async update(id: number, data: UpdateQuizRequest): Promise<QuizDto> {
-    const response = await api.put<QuizDto>(API_ROUTES.QUIZ.DETAIL(id), data);
-    return response.data;
-  },
-
-  async delete(id: number): Promise<void> {
-    await api.delete(API_ROUTES.QUIZ.DETAIL(id));
-  },
-};
+    return await res.json();
+  } catch (error) {
+    console.error("Error sending quiz:", error);
+    throw error;
+  }
+}
