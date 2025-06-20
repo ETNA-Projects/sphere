@@ -3,7 +3,7 @@ package com.quest.etna.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
-public class ExerciseDto {
+public class ExerciseRequestDto {
 
   @JsonProperty("id")
   private int id;
@@ -27,7 +27,7 @@ public class ExerciseDto {
   private LocalDateTime createdAt;
 
   // Constructeurs
-  public ExerciseDto() {
+  public ExerciseRequestDto() {
   }
 
   // Getters et Setters

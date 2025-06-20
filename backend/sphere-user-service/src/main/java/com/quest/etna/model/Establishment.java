@@ -13,11 +13,22 @@ public class Establishment {
   @Column(nullable = false, length = 255)
   private String name;
 
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false)
+  private EstablishmentType type;
+
   @OneToMany(mappedBy = "establishment")
   private List<Classroom> classrooms;
 
   @OneToMany(mappedBy = "establishment")
   private List<User> users;
+
+  @OneToOne(cascade = CascadeType.ALL)
+  @JoinColumn(name = "address_id")
+  private Address address;
+
+  @OneToMany(mappedBy = "establishment", cascade = CascadeType.ALL)
+  private List<EstablishmentUser> managers;
 
   // Getters and setters
   public Integer getId() {
@@ -50,5 +61,29 @@ public class Establishment {
 
   public void setUsers(List<User> users) {
     this.users = users;
+  }
+
+  public Address getAddress() {
+    return address;
+  }
+
+  public void setAddress(Address address) {
+    this.address = address;
+  }
+
+  public List<EstablishmentUser> getManagers() {
+    return managers;
+  }
+
+  public void setManagers(List<EstablishmentUser> managers) {
+    this.managers = managers;
+  }
+
+  public EstablishmentType getType() {
+    return type;
+  }
+
+  public void setType(EstablishmentType type) {
+    this.type = type;
   }
 }

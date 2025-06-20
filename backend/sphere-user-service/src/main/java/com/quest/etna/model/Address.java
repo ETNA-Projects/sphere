@@ -26,6 +26,10 @@ public class Address {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @ManyToOne
+    @JoinColumn(name = "establishment_id")
+    private Establishment establishment;
+
     @Column(name = "creation_date")
     private LocalDateTime creationDate;
 
@@ -88,6 +92,14 @@ public class Address {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public Establishment getEstablishment() {
+        return establishment;
+    }
+
+    public void setEstablishment(Establishment establishment) {
+        this.establishment = establishment;
     }
 
     public LocalDateTime getCreationDate() {

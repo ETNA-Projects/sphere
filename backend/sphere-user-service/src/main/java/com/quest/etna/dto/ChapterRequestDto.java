@@ -2,7 +2,7 @@ package com.quest.etna.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class ChapterDto {
+public class ChapterRequestDto {
 
   @JsonProperty("id")
   private int id;
@@ -14,10 +14,10 @@ public class ChapterDto {
   private int courseId;
 
   // Constructeurs
-  public ChapterDto() {
+  public ChapterRequestDto() {
   }
 
-  public ChapterDto(int id, String chapterName, int courseId) {
+  public ChapterRequestDto(int id, String chapterName, int courseId) {
     this.id = id;
     this.chapterName = chapterName;
     this.courseId = courseId;

@@ -1,24 +1,25 @@
 package com.quest.etna.mapper;
 
-import com.quest.etna.dto.CourseDto;
-import com.quest.etna.model.Course;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
+import org.mapstruct.Named;
+
+import com.quest.etna.dto.CourseRequestDto;
+import com.quest.etna.dto.CourseResponseDto;
+import com.quest.etna.model.Course;
 
 @Mapper(componentModel = "spring")
 public interface CourseMapper {
 
-  CourseMapper INSTANCE = Mappers.getMapper(CourseMapper.class);
-
-  // Course -> CourseDto
-  @Mapping(target = "classroomId", source = "classroom.id")
-  @Mapping(target = "teacherId", source = "teacher.id")
-  CourseDto toCourseDto(Course course);
-
-  // CourseDto -> Course
+  // Request DTO -> Entity (pour create/update)
   @Mapping(target = "classroom", ignore = true)
   @Mapping(target = "teacher", ignore = true)
   @Mapping(target = "chapters", ignore = true)
-  Course toCourse(CourseDto courseDto);
+  @Mapping(target = "id", ignore = true)
+  Course toCourse(CourseRequestDto dto);
+
+  // Entity -> Response DTO (pour GET)
+  @Mapping(target = "classroomName", source = "classroom.className")
+  @Mapping(target = "teacherUsername", source = "teacher.username")
+  CourseResponseDto toCourseResponseDto(Course course);
 }

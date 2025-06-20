@@ -1,6 +1,7 @@
 package com.quest.etna.service;
 
-import com.quest.etna.dto.DocumentDto;
+import com.quest.etna.dto.DocumentRequestDto;
+import com.quest.etna.dto.DocumentResponseDto;
 import com.quest.etna.model.Document;
 import com.quest.etna.interfaces.IDocumentService;
 import com.quest.etna.model.User;
@@ -24,36 +25,36 @@ public class DocumentService implements IDocumentService {
   private DocumentMapper documentMapper;
 
   @Override
-  public List<DocumentDto> getAll(User user) {
+  public List<DocumentResponseDto> getAll(User user) {
     return documentRepository.findAll().stream()
-        .map(documentMapper::toDocumentDto)
+        .map(documentMapper::toDocumentResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public DocumentDto getById(int id, User user) {
+  public DocumentResponseDto getById(int id, User user) {
     Document document = documentRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
-    return documentMapper.toDocumentDto(document);
+    return documentMapper.toDocumentResponseDto(document);
   }
 
   @Override
-  public DocumentDto create(DocumentDto documentDto, User user) {
+  public DocumentResponseDto create(DocumentRequestDto documentDto, User user) {
     Document document = documentMapper.toDocument(documentDto);
     document.setCreator(user);
     Document savedDocument = documentRepository.save(document);
-    return documentMapper.toDocumentDto(savedDocument);
+    return documentMapper.toDocumentResponseDto(savedDocument);
   }
 
   @Override
-  public DocumentDto update(int id, DocumentDto documentDto, User user) {
+  public DocumentResponseDto update(int id, DocumentRequestDto documentDto, User user) {
     Document existingDocument = documentRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
 
     Document document = documentMapper.toDocument(documentDto);
     document.setId(id);
     Document updatedDocument = documentRepository.save(document);
-    return documentMapper.toDocumentDto(updatedDocument);
+    return documentMapper.toDocumentResponseDto(updatedDocument);
   }
 
   @Override
@@ -65,23 +66,23 @@ public class DocumentService implements IDocumentService {
   }
 
   @Override
-  public List<DocumentDto> getByChapter(int chapterId, User user) {
+  public List<DocumentResponseDto> getByChapter(int chapterId, User user) {
     return documentRepository.findByChapterId(chapterId).stream()
-        .map(documentMapper::toDocumentDto)
+        .map(documentMapper::toDocumentResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public List<DocumentDto> getByCreator(int creatorId, User user) {
+  public List<DocumentResponseDto> getByCreator(int creatorId, User user) {
     return documentRepository.findByCreatorId(creatorId).stream()
-        .map(documentMapper::toDocumentDto)
+        .map(documentMapper::toDocumentResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public List<DocumentDto> searchByFileName(String fileName, User user) {
+  public List<DocumentResponseDto> searchByFileName(String fileName, User user) {
     return documentRepository.findByFileNameContainingIgnoreCase(fileName).stream()
-        .map(documentMapper::toDocumentDto)
+        .map(documentMapper::toDocumentResponseDto)
         .collect(Collectors.toList());
   }
 }

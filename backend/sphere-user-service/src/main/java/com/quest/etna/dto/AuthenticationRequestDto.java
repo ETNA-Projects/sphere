@@ -1,9 +1,12 @@
 package com.quest.etna.dto;
 
+import com.quest.etna.model.UserRole;
+
 public class AuthenticationRequestDto {
     private String username;
     private String password;
-    private boolean isAdmin;
+    private UserRole role;
+    private Integer establishmentId;
 
     // Getters et setters
     public String getUsername() {
@@ -22,11 +25,19 @@ public class AuthenticationRequestDto {
         this.password = password;
     }
 
-    public boolean getIsAdmin() {
-        return isAdmin;
+    public UserRole getRole() {
+        return role;
     }
 
-    public void setIsAdmin(boolean isAdmin) {
-        this.isAdmin = isAdmin;
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+
+    public Integer getEstablishmentId() {
+        return establishmentId;
+    }
+
+    public void setEstablishmentId(Integer establishmentId) {
+        this.establishmentId = establishmentId;
     }
 }

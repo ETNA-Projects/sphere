@@ -1,18 +1,19 @@
 package com.quest.etna.service;
 
-import com.quest.etna.dto.ExerciseDto;
-import com.quest.etna.model.Exercise;
-import com.quest.etna.model.User;
-import com.quest.etna.interfaces.IExerciseService;
-import com.quest.etna.repositories.ExerciseRepository;
-import com.quest.etna.mapper.ExerciseMapper;
-import com.quest.etna.exception.ResourceNotFoundException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import com.quest.etna.dto.ExerciseRequestDto;
+import com.quest.etna.dto.ExerciseResponseDto;
+import com.quest.etna.exception.ResourceNotFoundException;
+import com.quest.etna.interfaces.IExerciseService;
+import com.quest.etna.mapper.ExerciseMapper;
+import com.quest.etna.model.Exercise;
+import com.quest.etna.model.User;
+import com.quest.etna.repositories.ExerciseRepository;
 
 @Service
 public class ExerciseService implements IExerciseService {
@@ -24,36 +25,36 @@ public class ExerciseService implements IExerciseService {
   private ExerciseMapper exerciseMapper;
 
   @Override
-  public List<ExerciseDto> getAll(User user) {
+  public List<ExerciseResponseDto> getAll(User user) {
     return exerciseRepository.findAll().stream()
-        .map(exerciseMapper::toExerciseDto)
+        .map(exerciseMapper::toExerciseResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public ExerciseDto getById(int id, User user) {
+  public ExerciseResponseDto getById(int id, User user) {
     Exercise exercise = exerciseRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Exercise not found with id: " + id));
-    return exerciseMapper.toExerciseDto(exercise);
+    return exerciseMapper.toExerciseResponseDto(exercise);
   }
 
   @Override
-  public ExerciseDto create(ExerciseDto exerciseDto, User user) {
+  public ExerciseResponseDto create(ExerciseRequestDto exerciseDto, User user) {
     Exercise exercise = exerciseMapper.toExercise(exerciseDto);
     exercise.setCreator(user);
     Exercise savedExercise = exerciseRepository.save(exercise);
-    return exerciseMapper.toExerciseDto(savedExercise);
+    return exerciseMapper.toExerciseResponseDto(savedExercise);
   }
 
   @Override
-  public ExerciseDto update(int id, ExerciseDto exerciseDto, User user) {
+  public ExerciseResponseDto update(int id, ExerciseRequestDto exerciseDto, User user) {
     Exercise existingExercise = exerciseRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("Exercise not found with id: " + id));
 
     Exercise exercise = exerciseMapper.toExercise(exerciseDto);
     exercise.setId(id);
     Exercise updatedExercise = exerciseRepository.save(exercise);
-    return exerciseMapper.toExerciseDto(updatedExercise);
+    return exerciseMapper.toExerciseResponseDto(updatedExercise);
   }
 
   @Override
@@ -65,23 +66,23 @@ public class ExerciseService implements IExerciseService {
   }
 
   @Override
-  public List<ExerciseDto> getByChapter(int chapterId, User user) {
+  public List<ExerciseResponseDto> getByChapter(int chapterId, User user) {
     return exerciseRepository.findByChapterId(chapterId).stream()
-        .map(exerciseMapper::toExerciseDto)
+        .map(exerciseMapper::toExerciseResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public List<ExerciseDto> getByCreator(int creatorId, User user) {
+  public List<ExerciseResponseDto> getByCreator(int creatorId, User user) {
     return exerciseRepository.findByCreatorId(creatorId).stream()
-        .map(exerciseMapper::toExerciseDto)
+        .map(exerciseMapper::toExerciseResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public List<ExerciseDto> searchByTitle(String title, User user) {
+  public List<ExerciseResponseDto> searchByTitle(String title, User user) {
     return exerciseRepository.findByTitleContainingIgnoreCase(title).stream()
-        .map(exerciseMapper::toExerciseDto)
+        .map(exerciseMapper::toExerciseResponseDto)
         .collect(Collectors.toList());
   }
 }

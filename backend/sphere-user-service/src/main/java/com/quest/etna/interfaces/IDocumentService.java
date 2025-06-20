@@ -1,25 +1,26 @@
 package com.quest.etna.interfaces;
 
-import com.quest.etna.dto.DocumentDto;
+import com.quest.etna.dto.DocumentRequestDto;
+import com.quest.etna.dto.DocumentResponseDto;
 import com.quest.etna.model.User;
 
 import java.util.List;
 
 public interface IDocumentService {
 
-  List<DocumentDto> getAll(User user);
+  List<DocumentResponseDto> getAll(User user);
 
-  DocumentDto getById(int id, User user);
+  DocumentResponseDto getById(int id, User user);
 
-  DocumentDto create(DocumentDto documentDto, User user);
+  DocumentResponseDto create(DocumentRequestDto documentDto, User user);
 
-  DocumentDto update(int id, DocumentDto documentDto, User user);
+  DocumentResponseDto update(int id, DocumentRequestDto documentDto, User user);
 
   void delete(int id, User user);
 
-  List<DocumentDto> getByChapter(int chapterId, User user);
+  List<DocumentResponseDto> getByChapter(int chapterId, User user);
 
-  List<DocumentDto> getByCreator(int creatorId, User user);
+  List<DocumentResponseDto> getByCreator(int creatorId, User user);
 
-  List<DocumentDto> searchByFileName(String fileName, User user);
+  List<DocumentResponseDto> searchByFileName(String fileName, User user);
 }

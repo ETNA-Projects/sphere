@@ -23,4 +23,27 @@ public class Teacher extends User {
   private List<Course> courses;
 
   // Getters et setters
+  public String getEmployeeNumber() {
+    return employeeNumber;
+  }
+
+  public void setEmployeeNumber(String employeeNumber) {
+    this.employeeNumber = employeeNumber;
+  }
+
+  public String getSpecialization() {
+    return specialization;
+  }
+
+  public void setSpecialization(String specialization) {
+    this.specialization = specialization;
+  }
+
+  public LocalDateTime getHireDate() {
+    return hireDate;
+  }
+
+  public void setHireDate(LocalDateTime hireDate) {
+    this.hireDate = hireDate;
+  }
 }

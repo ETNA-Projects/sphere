@@ -22,6 +22,8 @@ public class DataSeeder {
       ContentRepository contentRepo,
       DocumentRepository documentRepo,
       ExerciseRepository exerciseRepo,
+      AddressRepository addressRepo,
+      EstablishmentUserRepository establishmentUserRepo,
       PasswordEncoder passwordEncoder) {
     return args -> {
 
@@ -33,27 +35,46 @@ public class DataSeeder {
       System.out.println(">>> SEEDING DATABASE <<<");
 
       // --- Establishments ---
+      Address etnaAddr = new Address();
+      etnaAddr.setStreet("15 rue Fictif");
+      etnaAddr.setPostalCode("75001");
+      etnaAddr.setCity("Paris");
+      etnaAddr.setCountry("France");
+
       Establishment etna = new Establishment();
       etna.setName("ETNA Paris");
+      etna.setType(EstablishmentType.IUT);
+      etna.setAddress(etnaAddr);
       establishmentRepo.save(etna);
+
+      Address polytechAddr = new Address();
+      polytechAddr.setStreet("10 avenue Imaginaire");
+      polytechAddr.setPostalCode("69000");
+      polytechAddr.setCity("Lyon");
+      polytechAddr.setCountry("France");
 
       Establishment polytech = new Establishment();
       polytech.setName("Polytech Lyon");
+      polytech.setType(EstablishmentType.LYCEE_GENERAL);
+      polytech.setAddress(polytechAddr);
       establishmentRepo.save(polytech);
 
       // --- Classrooms ---
       Classroom classA = new Classroom();
       classA.setClassName("A1");
+      classA.setClassLevel(ClassLevel.SIXIEME);
       classA.setEstablishment(etna);
       classroomRepo.save(classA);
 
       Classroom classB = new Classroom();
       classB.setClassName("B2");
+      classB.setClassLevel(ClassLevel.PREMIERE);
       classB.setEstablishment(etna);
       classroomRepo.save(classB);
 
       Classroom classC = new Classroom();
       classC.setClassName("C3");
+      classC.setClassLevel(ClassLevel.BTS1);
       classC.setEstablishment(polytech);
       classroomRepo.save(classC);
 
@@ -63,7 +84,9 @@ public class DataSeeder {
       teacher1.setPassword(passwordEncoder.encode("password1"));
       teacher1.setRole(UserRole.ROLE_TEACHER);
       teacher1.setEstablishment(etna);
-      teacher1.setClassroom(classA);
+      teacher1.setEmployeeNumber("EMP001");
+      teacher1.setSpecialization("Java");
+      teacher1.setHireDate(LocalDateTime.now().minusYears(3));
       teacher1.setCreationDate(LocalDateTime.now());
       userRepo.save(teacher1);
 
@@ -72,7 +95,9 @@ public class DataSeeder {
       teacher2.setPassword(passwordEncoder.encode("password2"));
       teacher2.setRole(UserRole.ROLE_TEACHER);
       teacher2.setEstablishment(polytech);
-      teacher2.setClassroom(classC);
+      teacher2.setEmployeeNumber("EMP002");
+      teacher2.setSpecialization("Web");
+      teacher2.setHireDate(LocalDateTime.now().minusYears(2));
       teacher2.setCreationDate(LocalDateTime.now());
       userRepo.save(teacher2);
 
@@ -83,6 +108,9 @@ public class DataSeeder {
       student1.setRole(UserRole.ROLE_STUDENT);
       student1.setEstablishment(etna);
       student1.setClassroom(classA);
+      student1.setStudentNumber("STU001");
+      student1.setBirthDate(java.time.LocalDate.of(2005, 5, 10));
+      student1.setParentContact("parent1@email.com");
       student1.setCreationDate(LocalDateTime.now());
       userRepo.save(student1);
 
@@ -92,6 +120,9 @@ public class DataSeeder {
       student2.setRole(UserRole.ROLE_STUDENT);
       student2.setEstablishment(etna);
       student2.setClassroom(classB);
+      student2.setStudentNumber("STU002");
+      student2.setBirthDate(java.time.LocalDate.of(2006, 3, 15));
+      student2.setParentContact("parent2@email.com");
       student2.setCreationDate(LocalDateTime.now());
       userRepo.save(student2);
 
@@ -101,6 +132,9 @@ public class DataSeeder {
       student3.setRole(UserRole.ROLE_STUDENT);
       student3.setEstablishment(polytech);
       student3.setClassroom(classC);
+      student3.setStudentNumber("STU003");
+      student3.setBirthDate(java.time.LocalDate.of(2004, 11, 20));
+      student3.setParentContact("parent3@email.com");
       student3.setCreationDate(LocalDateTime.now());
       userRepo.save(student3);
 
@@ -252,6 +286,23 @@ public class DataSeeder {
         s2.setCreationDate(LocalDateTime.now());
         userRepo.save(s2);
       }
+
+      // --- Establishment Managers ---
+      EstablishmentUser manager1 = new EstablishmentUser();
+      manager1.setUsername("manager1");
+      manager1.setPassword(passwordEncoder.encode("managerpass1"));
+      manager1.setRole(UserRole.ROLE_ESTABLISHMENT);
+      manager1.setEstablishment(etna);
+      manager1.setCreationDate(LocalDateTime.now());
+      establishmentUserRepo.save(manager1);
+
+      EstablishmentUser manager2 = new EstablishmentUser();
+      manager2.setUsername("manager2");
+      manager2.setPassword(passwordEncoder.encode("managerpass2"));
+      manager2.setRole(UserRole.ROLE_ESTABLISHMENT);
+      manager2.setEstablishment(polytech);
+      manager2.setCreationDate(LocalDateTime.now());
+      establishmentUserRepo.save(manager2);
 
       // --- Admin ---
       Admin admin = new Admin();

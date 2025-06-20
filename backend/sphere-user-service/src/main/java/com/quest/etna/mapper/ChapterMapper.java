@@ -1,22 +1,21 @@
 package com.quest.etna.mapper;
 
-import com.quest.etna.dto.ChapterDto;
+import com.quest.etna.dto.ChapterRequestDto;
+import com.quest.etna.dto.ChapterResponseDto;
 import com.quest.etna.model.Chapter;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
 
 @Mapper(componentModel = "spring")
 public interface ChapterMapper {
 
-  ChapterMapper INSTANCE = Mappers.getMapper(ChapterMapper.class);
+  // Chapter -> ChapterResponseDto
+  @Mapping(target = "courseName", source = "course.courseName")
+  ChapterResponseDto toChapterResponseDto(Chapter chapter);
 
-  // Chapter -> ChapterDto
-  @Mapping(target = "courseId", source = "course.id")
-  ChapterDto toChapterDto(Chapter chapter);
-
-  // ChapterDto -> Chapter
+  // ChapterRequestDto -> Chapter
   @Mapping(target = "course", ignore = true)
   @Mapping(target = "contents", ignore = true)
-  Chapter toChapter(ChapterDto chapterDto);
+  @Mapping(target = "id", ignore = true)
+  Chapter toChapter(ChapterRequestDto chapterRequestDto);
 }

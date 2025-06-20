@@ -3,7 +3,7 @@ package com.quest.etna.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
-public class DocumentDto {
+public class DocumentResponseDto {
 
   @JsonProperty("id")
   private int id;
@@ -20,17 +20,17 @@ public class DocumentDto {
   @JsonProperty("storageUrl")
   private String storageUrl;
 
-  @JsonProperty("chapterId")
-  private int chapterId;
+  @JsonProperty("chapterName")
+  private String chapterName;
 
-  @JsonProperty("creatorId")
-  private Integer creatorId;
+  @JsonProperty("creatorUsername")
+  private String creatorUsername;
 
   @JsonProperty("createdAt")
   private LocalDateTime createdAt;
 
   // Constructeurs
-  public DocumentDto() {
+  public DocumentResponseDto() {
   }
 
   // Getters et Setters
@@ -74,20 +74,20 @@ public class DocumentDto {
     this.storageUrl = storageUrl;
   }
 
-  public int getChapterId() {
-    return chapterId;
+  public String getChapterName() {
+    return chapterName;
   }
 
-  public void setChapterId(int chapterId) {
-    this.chapterId = chapterId;
+  public void setChapterName(String chapterName) {
+    this.chapterName = chapterName;
   }
 
-  public Integer getCreatorId() {
-    return creatorId;
+  public String getCreatorUsername() {
+    return creatorUsername;
   }
 
-  public void setCreatorId(Integer creatorId) {
-    this.creatorId = creatorId;
+  public void setCreatorUsername(String creatorUsername) {
+    this.creatorUsername = creatorUsername;
   }
 
   public LocalDateTime getCreatedAt() {

@@ -9,8 +9,12 @@ import com.quest.etna.dto.UserRegisterDto;
 import com.quest.etna.exception.ForbiddenException;
 import com.quest.etna.exception.ResourceNotFoundException;
 import com.quest.etna.model.User;
-import com.quest.etna.model.UserRole;
+import com.quest.etna.model.EstablishmentUser;
+import com.quest.etna.model.Admin;
+import com.quest.etna.model.Teacher;
+import com.quest.etna.model.Student;
 import com.quest.etna.repositories.UserRepository;
+import com.quest.etna.repositories.EstablishmentRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -37,6 +41,9 @@ public class AuthenticationService implements IAuthenticationService {
   @Autowired
   private AuthenticationManager authenticationManager;
 
+  @Autowired
+  private EstablishmentRepository establishmentRepository;
+
   @Override
   public UserRegisterDto register(AuthenticationRequestDto request) {
     if (request.getUsername() == null || request.getPassword() == null ||
@@ -44,18 +51,28 @@ public class AuthenticationService implements IAuthenticationService {
       throw new IllegalArgumentException("Username and password must not be empty");
     }
 
+    if (request.getEstablishmentId() == null) {
+      throw new IllegalArgumentException("Establishment ID is required");
+    }
+
     userRepository.findByUsername(request.getUsername().toLowerCase()).ifPresent(user -> {
       throw new ForbiddenException("Username already exists");
     });
 
-    User newUser = new User();
+    User newUser;
+    switch (request.getRole()) {
+      case ROLE_TEACHER -> newUser = new Teacher();
+      case ROLE_STUDENT -> newUser = new Student();
+      case ROLE_ADMIN -> newUser = new Admin();
+      case ROLE_ESTABLISHMENT -> newUser = new EstablishmentUser();
+      default -> throw new IllegalArgumentException("Rôle inconnu ou non supporté");
+    }
+
     newUser.setUsername(request.getUsername().toLowerCase());
     newUser.setPassword(passwordEncoder.encode(request.getPassword()));
-
-    // Assigner le rôle en fonction du champ isAdmin
-    UserRole role = request.getIsAdmin() ? UserRole.ROLE_ADMIN : UserRole.ROLE_STUDENT;
-    newUser.setRole(role);
-
+    newUser.setRole(request.getRole());
+    newUser.setEstablishment(establishmentRepository.findById(request.getEstablishmentId())
+        .orElseThrow(() -> new ResourceNotFoundException("Establishment not found")));
     return new UserRegisterDto(userRepository.save(newUser));
   }
 

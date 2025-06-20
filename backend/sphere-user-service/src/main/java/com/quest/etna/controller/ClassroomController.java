@@ -1,15 +1,17 @@
 package com.quest.etna.controller;
 
-import com.quest.etna.dto.ClassroomDto;
-import com.quest.etna.model.User;
-import com.quest.etna.service.ClassroomService;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import com.quest.etna.dto.ClassroomRequestDto;
+import com.quest.etna.dto.ClassroomResponseDto;
+import com.quest.etna.model.User;
+import com.quest.etna.service.ClassroomService;
 
 @RestController
 @RequestMapping("/classroom")
@@ -19,25 +21,33 @@ public class ClassroomController {
   private ClassroomService classroomService;
 
   @GetMapping
-  public ResponseEntity<List<ClassroomDto>> getAll(Authentication authentication) {
+  public ResponseEntity<List<ClassroomResponseDto>> getAll(Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.ok(classroomService.getAll(user));
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<ClassroomDto> getById(@PathVariable int id, Authentication authentication) {
+  public ResponseEntity<ClassroomResponseDto> getById(@PathVariable int id, Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.ok(classroomService.getById(id, user));
   }
 
+  @GetMapping("/my-classrooms")
+  public ResponseEntity<List<ClassroomResponseDto>> getMyClassrooms(Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return ResponseEntity.ok(classroomService.getMyClassrooms(user));
+  }
+
   @PostMapping
-  public ResponseEntity<ClassroomDto> create(@RequestBody ClassroomDto classroomDto, Authentication authentication) {
+  public ResponseEntity<ClassroomResponseDto> create(@RequestBody ClassroomRequestDto classroomDto,
+      Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.status(HttpStatus.CREATED).body(classroomService.create(classroomDto, user));
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ClassroomDto> update(@PathVariable int id, @RequestBody ClassroomDto classroomDto,
+  public ResponseEntity<ClassroomResponseDto> update(@PathVariable int id,
+      @RequestBody ClassroomRequestDto classroomDto,
       Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.ok(classroomService.update(id, classroomDto, user));
@@ -51,21 +61,22 @@ public class ClassroomController {
   }
 
   @GetMapping("/establishment/{establishmentId}")
-  public ResponseEntity<List<ClassroomDto>> getByEstablishment(@PathVariable int establishmentId,
+  public ResponseEntity<List<ClassroomResponseDto>> getByEstablishment(@PathVariable int establishmentId,
       Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.ok(classroomService.getByEstablishment(establishmentId, user));
   }
 
   @GetMapping("/teacher/{teacherId}")
-  public ResponseEntity<List<ClassroomDto>> getByMainTeacher(@PathVariable int teacherId,
+  public ResponseEntity<List<ClassroomResponseDto>> getByMainTeacher(@PathVariable int teacherId,
       Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.ok(classroomService.getByMainTeacher(teacherId, user));
   }
 
   @GetMapping("/search")
-  public ResponseEntity<List<ClassroomDto>> searchByName(@RequestParam String name, Authentication authentication) {
+  public ResponseEntity<List<ClassroomResponseDto>> searchByName(@RequestParam String name,
+      Authentication authentication) {
     User user = (User) authentication.getPrincipal();
     return ResponseEntity.ok(classroomService.searchByName(name, user));
   }

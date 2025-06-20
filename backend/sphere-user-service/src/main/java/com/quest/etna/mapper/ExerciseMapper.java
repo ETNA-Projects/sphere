@@ -1,23 +1,23 @@
 package com.quest.etna.mapper;
 
-import com.quest.etna.dto.ExerciseDto;
-import com.quest.etna.model.Exercise;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
+
+import com.quest.etna.dto.ExerciseRequestDto;
+import com.quest.etna.dto.ExerciseResponseDto;
+import com.quest.etna.model.Exercise;
 
 @Mapper(componentModel = "spring")
 public interface ExerciseMapper {
 
-  ExerciseMapper INSTANCE = Mappers.getMapper(ExerciseMapper.class);
+  // Exercise -> ExerciseResponseDto
+  @Mapping(target = "chapterName", source = "chapter.chapterName")
+  @Mapping(target = "creatorUsername", source = "creator.username")
+  ExerciseResponseDto toExerciseResponseDto(Exercise exercise);
 
-  // Exercise -> ExerciseDto
-  @Mapping(target = "chapterId", source = "chapter.id")
-  @Mapping(target = "creatorId", source = "creator.id")
-  ExerciseDto toExerciseDto(Exercise exercise);
-
-  // ExerciseDto -> Exercise
+  // ExerciseRequestDto -> Exercise
   @Mapping(target = "chapter", ignore = true)
   @Mapping(target = "creator", ignore = true)
-  Exercise toExercise(ExerciseDto exerciseDto);
+  @Mapping(target = "id", ignore = true)
+  Exercise toExercise(ExerciseRequestDto exerciseRequestDto);
 }

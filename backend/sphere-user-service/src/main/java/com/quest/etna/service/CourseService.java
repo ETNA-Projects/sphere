@@ -1,65 +1,104 @@
 package com.quest.etna.service;
 
-import com.quest.etna.dto.CourseDto;
+import com.quest.etna.dto.CourseRequestDto;
+import com.quest.etna.dto.CourseResponseDto;
 import com.quest.etna.interfaces.ICourseService;
 import com.quest.etna.model.Course;
 import com.quest.etna.model.Teacher;
 import com.quest.etna.model.User;
+import com.quest.etna.model.Classroom;
 import com.quest.etna.repositories.CourseRepository;
+import com.quest.etna.repositories.ClassroomRepository;
 import com.quest.etna.mapper.CourseMapper;
 import com.quest.etna.exception.ResourceNotFoundException;
 import com.quest.etna.exception.UnauthorizedException;
+import com.quest.etna.utils.RolesUtils;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class CourseService implements ICourseService {
 
   @Autowired
   private CourseRepository courseRepository;
 
   @Autowired
+  private ClassroomRepository classroomRepository;
+
+  @Autowired
   private CourseMapper courseMapper;
 
   @Override
-  public List<CourseDto> getAll(User user) {
-    return courseRepository.findAll().stream()
-        .map(courseMapper::toCourseDto)
+  public List<CourseResponseDto> getAll(User user) {
+    return courseRepository.findAllWithRelations().stream()
+        .map(courseMapper::toCourseResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public CourseDto getById(int id, User user) {
-    Course course = courseRepository.findById(id)
+  public CourseResponseDto getById(int id, User user) {
+    Course course = courseRepository.findByIdWithRelations(id)
         .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
-    return courseMapper.toCourseDto(course);
+    return courseMapper.toCourseResponseDto(course);
   }
 
   @Override
-  public CourseDto create(CourseDto courseDto, User user) {
-    if (!(user instanceof Teacher)) {
+  public CourseResponseDto create(CourseRequestDto courseDto, User user) {
+    if (!RolesUtils.isTeacher(user)) {
       throw new UnauthorizedException("Only teachers can create courses.");
     }
     Teacher teacher = (Teacher) user;
 
-    Course course = courseMapper.toCourse(courseDto);
-    course.setTeacher(teacher); // maintenant OK
+    // Créer l'entité Course
+    Course course = new Course();
+    course.setCourseName(courseDto.getCourseName());
+    course.setTeacher(teacher);
+
+    // Récupérer et assigner la salle de classe
+    Classroom classroom = classroomRepository.findById(courseDto.getClassroomId())
+        .orElseThrow(() -> new ResourceNotFoundException("Classroom not found with id: " + courseDto.getClassroomId()));
+    course.setClassroom(classroom);
+
+    // Sauvegarder le cours
     Course savedCourse = courseRepository.save(course);
-    return courseMapper.toCourseDto(savedCourse);
+
+    // Recharger avec les relations pour le mapping
+    Course courseWithRelations = courseRepository.findByIdWithRelations(savedCourse.getId())
+        .orElseThrow(() -> new ResourceNotFoundException("Course not found after creation"));
+
+    return courseMapper.toCourseResponseDto(courseWithRelations);
   }
 
   @Override
-  public CourseDto update(int id, CourseDto courseDto, User user) {
-    Course existingCourse = courseRepository.findById(id)
+  public CourseResponseDto update(int id, CourseRequestDto courseDto, User user) {
+    Course existingCourse = courseRepository.findByIdWithRelations(id)
         .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
 
-    Course course = courseMapper.toCourse(courseDto);
-    course.setId(id);
-    Course updatedCourse = courseRepository.save(course);
-    return courseMapper.toCourseDto(updatedCourse);
+    // Mettre à jour les propriétés de base
+    existingCourse.setCourseName(courseDto.getCourseName());
+
+    // Récupérer et assigner la salle de classe si elle a changé
+    if (courseDto.getClassroomId() != existingCourse.getClassroom().getId()) {
+      Classroom classroom = classroomRepository.findById(courseDto.getClassroomId())
+          .orElseThrow(
+              () -> new ResourceNotFoundException("Classroom not found with id: " + courseDto.getClassroomId()));
+      existingCourse.setClassroom(classroom);
+    }
+
+    // Sauvegarder les modifications
+    Course updatedCourse = courseRepository.save(existingCourse);
+
+    // Recharger avec les relations pour le mapping
+    Course courseWithRelations = courseRepository.findByIdWithRelations(updatedCourse.getId())
+        .orElseThrow(() -> new ResourceNotFoundException("Course not found after update"));
+
+    return courseMapper.toCourseResponseDto(courseWithRelations);
   }
 
   @Override
@@ -71,23 +110,23 @@ public class CourseService implements ICourseService {
   }
 
   @Override
-  public List<CourseDto> getByClassroom(int classroomId, User user) {
+  public List<CourseResponseDto> getByClassroom(int classroomId, User user) {
     return courseRepository.findByClassroomId(classroomId).stream()
-        .map(courseMapper::toCourseDto)
+        .map(courseMapper::toCourseResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public List<CourseDto> getByCreator(int creatorId, User user) {
+  public List<CourseResponseDto> getByCreator(int creatorId, User user) {
     return courseRepository.findByTeacherId(creatorId).stream()
-        .map(courseMapper::toCourseDto)
+        .map(courseMapper::toCourseResponseDto)
         .collect(Collectors.toList());
   }
 
   @Override
-  public List<CourseDto> searchByName(String name, User user) {
+  public List<CourseResponseDto> searchByName(String name, User user) {
     return courseRepository.findByCourseNameContainingIgnoreCase(name).stream()
-        .map(courseMapper::toCourseDto)
+        .map(courseMapper::toCourseResponseDto)
         .collect(Collectors.toList());
   }
 }

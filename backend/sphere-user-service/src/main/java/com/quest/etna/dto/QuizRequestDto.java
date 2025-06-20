@@ -2,9 +2,8 @@ package com.quest.etna.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
-import java.util.List;
 
-public class QuizDto {
+public class QuizRequestDto {
 
   @JsonProperty("id")
   private int id;
@@ -24,8 +23,11 @@ public class QuizDto {
   @JsonProperty("createdAt")
   private LocalDateTime createdAt;
 
+  @JsonProperty("contentData")
+  private String contentData;
+
   // Constructeurs
-  public QuizDto() {
+  public QuizRequestDto() {
   }
 
   // Getters et Setters
@@ -75,5 +77,13 @@ public class QuizDto {
 
   public void setCreatedAt(LocalDateTime createdAt) {
     this.createdAt = createdAt;
+  }
+
+  public String getContentData() {
+    return contentData;
+  }
+
+  public void setContentData(String contentData) {
+    this.contentData = contentData;
   }
 }

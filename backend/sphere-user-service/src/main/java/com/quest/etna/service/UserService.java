@@ -2,22 +2,34 @@ package com.quest.etna.service;
 
 import com.quest.etna.dto.UserFullDto;
 import com.quest.etna.dto.UserRegisterDto;
+import com.quest.etna.dto.CreateUserDto;
 import com.quest.etna.interfaces.IUserService;
 import com.quest.etna.model.User;
 import com.quest.etna.model.UserRole;
 import com.quest.etna.model.Address;
+import com.quest.etna.model.Student;
+import com.quest.etna.model.Teacher;
+import com.quest.etna.model.Admin;
+import com.quest.etna.model.EstablishmentUser;
+import com.quest.etna.model.Establishment;
 import com.quest.etna.repositories.AddressRepository;
 import com.quest.etna.repositories.UserRepository;
+import com.quest.etna.repositories.EstablishmentRepository;
+import com.quest.etna.repositories.ClassroomRepository;
 import com.quest.etna.exception.ResourceNotFoundException;
 import com.quest.etna.exception.ForbiddenException;
 import com.quest.etna.exception.ConflictException;
+import com.quest.etna.utils.RolesUtils;
+import com.quest.etna.model.Classroom;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService implements IUserService {
@@ -27,6 +39,15 @@ public class UserService implements IUserService {
 
   @Autowired
   private AddressRepository addressRepository;
+
+  @Autowired
+  private EstablishmentRepository establishmentRepository;
+
+  @Autowired
+  private ClassroomRepository classroomRepository;
+
+  @Autowired
+  private PasswordEncoder passwordEncoder;
 
   @Override
   public List<UserRegisterDto> getAllUsers(User currentUser) {
@@ -47,6 +68,67 @@ public class UserService implements IUserService {
     User user = userRepository.findById(id)
         .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     return new UserFullDto(user);
+  }
+
+  @Override
+  public List<UserFullDto> getStudentsByEstablishment(int establishmentId, User currentUser) {
+    // Vérifier les permissions : seuls les admins et les teachers peuvent voir les
+    // étudiants d'un établissement
+    if (!RolesUtils.isTeacherOrAdmin(currentUser)) {
+      throw new ForbiddenException("Vous n'avez pas les permissions pour voir les étudiants de cet établissement.");
+    }
+
+    // Si c'est un teacher, vérifier qu'il appartient à cet établissement
+    if (RolesUtils.isTeacher(currentUser)) {
+      Teacher teacher = (Teacher) currentUser;
+      // Vérifier que l'enseignant a un établissement assigné
+      if (teacher.getEstablishment() == null) {
+        throw new ForbiddenException("Vous n'êtes assigné à aucun établissement.");
+      }
+      if (teacher.getEstablishment().getId() != establishmentId) {
+        throw new ForbiddenException("Vous n'avez pas les permissions pour voir les étudiants de cet établissement.");
+      }
+    }
+
+    List<Student> students = userRepository.findStudentsByEstablishmentId(establishmentId);
+    return students.stream()
+        .map(UserFullDto::new)
+        .collect(Collectors.toList());
+  }
+
+  @Override
+  public List<UserFullDto> getUsersByClassroom(int classroomId, User currentUser) {
+    // Vérifier que la classe existe
+    Classroom classroom = classroomRepository.findById(classroomId)
+        .orElseThrow(() -> new ResourceNotFoundException("Classe introuvable avec l'ID: " + classroomId));
+
+    // Vérifier les permissions : seuls les admins et les teachers peuvent voir les
+    // utilisateurs d'une classe
+    if (!RolesUtils.isTeacherOrAdmin(currentUser)) {
+      throw new ForbiddenException("Vous n'avez pas les permissions pour voir les utilisateurs de cette classe.");
+    }
+
+    // Si c'est un teacher, vérifier qu'il a accès à cette classe
+    if (RolesUtils.isTeacher(currentUser)) {
+      Teacher teacher = (Teacher) currentUser;
+
+      // Vérifier que l'enseignant a un établissement assigné
+      if (teacher.getEstablishment() == null) {
+        throw new ForbiddenException("Vous n'êtes assigné à aucun établissement.");
+      }
+
+      // Vérifier que la classe appartient au même établissement que l'enseignant
+      if (classroom.getEstablishment() == null ||
+          !classroom.getEstablishment().getId().equals(teacher.getEstablishment().getId())) {
+        throw new ForbiddenException("Vous n'avez pas les permissions pour voir les utilisateurs de cette classe.");
+      }
+    }
+
+    // Récupérer tous les utilisateurs de la classe
+    List<User> users = userRepository.findUsersByClassroomId(classroomId);
+    return users.stream()
+        .map(UserFullDto::new)
+        .collect(Collectors.toList());
   }
 
   @Override
@@ -141,5 +223,81 @@ public class UserService implements IUserService {
     }
 
     userRepository.delete(targetUser);
+  }
+
+  @Override
+  public UserRegisterDto createUser(CreateUserDto createUserDto, User currentUser) {
+    // Vérifier les permissions : seuls les admins peuvent créer des utilisateurs
+    if (!RolesUtils.isAdmin(currentUser)) {
+      throw new ForbiddenException("Vous n'avez pas les permissions pour créer des utilisateurs.");
+    }
+
+    // Vérifier que le nom d'utilisateur n'est pas déjà pris
+    String username = createUserDto.getUsername().toLowerCase();
+    boolean usernameTaken = userRepository.findByUsername(username).isPresent();
+    if (usernameTaken) {
+      throw new ConflictException("Ce nom d'utilisateur est déjà utilisé");
+    }
+
+    // Vérifier que l'établissement existe
+    Establishment establishment = establishmentRepository.findById(createUserDto.getEstablishmentId())
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "Établissement introuvable avec l'ID: " + createUserDto.getEstablishmentId()));
+
+    // Créer l'utilisateur selon son rôle
+    User newUser;
+    switch (createUserDto.getRole()) {
+      case ROLE_STUDENT:
+        newUser = new Student();
+        break;
+      case ROLE_TEACHER:
+        newUser = new Teacher();
+        break;
+      case ROLE_ADMIN:
+        newUser = new Admin();
+        break;
+      case ROLE_ESTABLISHMENT:
+        newUser = new EstablishmentUser();
+        break;
+      default:
+        throw new IllegalArgumentException("Rôle invalide: " + createUserDto.getRole());
+    }
+
+    // Configurer les propriétés de base
+    newUser.setUsername(username);
+    newUser.setPassword(passwordEncoder.encode(createUserDto.getPassword()));
+    newUser.setRole(createUserDto.getRole());
+    newUser.setEstablishment(establishment);
+
+    // Sauvegarder l'utilisateur
+    User savedUser = userRepository.save(newUser);
+
+    return new UserRegisterDto(savedUser);
+  }
+
+  @Override
+  public UserRegisterDto assignUserToEstablishment(int userId, int establishmentId, User currentUser) {
+    // Vérifier les permissions : seuls les admins peuvent assigner des utilisateurs
+    // à des établissements
+    if (!RolesUtils.isAdmin(currentUser)) {
+      throw new ForbiddenException(
+          "Vous n'avez pas les permissions pour assigner des utilisateurs à des établissements.");
+    }
+
+    // Vérifier que l'utilisateur existe
+    User targetUser = userRepository.findById(userId)
+        .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable avec l'ID: " + userId));
+
+    // Vérifier que l'établissement existe
+    Establishment establishment = establishmentRepository.findById(establishmentId)
+        .orElseThrow(() -> new ResourceNotFoundException("Établissement introuvable avec l'ID: " + establishmentId));
+
+    // Assigner l'utilisateur à l'établissement
+    targetUser.setEstablishment(establishment);
+
+    // Sauvegarder les modifications
+    User updatedUser = userRepository.save(targetUser);
+
+    return new UserRegisterDto(updatedUser);
   }
 }

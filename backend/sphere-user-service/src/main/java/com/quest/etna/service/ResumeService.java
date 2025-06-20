@@ -1,14 +1,12 @@
 package com.quest.etna.service;
 
-import com.quest.etna.client.StorageClient;
-import com.quest.etna.client.IAServiceClient;
 import com.quest.etna.model.Resume;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.client.RestTemplate;
@@ -17,9 +15,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.util.LinkedMultiValueMap;
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.Date;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Value;
 
 @Service
 public class ResumeService {
@@ -31,12 +27,6 @@ public class ResumeService {
 
     @Value("${storage.service.url}")
     private String storageServiceUrl;
-
-    @Autowired
-    private StorageClient storageClient;
-
-    @Autowired
-    private IAServiceClient iaServiceClient;
 
     public ResumeService(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;

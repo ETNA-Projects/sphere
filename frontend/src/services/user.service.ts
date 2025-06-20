@@ -1,11 +1,16 @@
 import { API_ROUTES } from "@/constants/routes";
 import api from "./api";
-import type { UserDto } from "@/dto/user.dto";
+import type { UserDto, CreateUserRequest } from "@/dto/user.dto";
 import { UserFullDto } from "@/dto/userFull.dto";
 
 export const userService = {
   async getAll(): Promise<UserDto[]> {
     const response = await api.get<UserDto[]>(API_ROUTES.USER.BASE);
+    return response.data;
+  },
+
+  async create(data: CreateUserRequest): Promise<UserDto> {
+    const response = await api.post<UserDto>(API_ROUTES.USER.BASE, data);
     return response.data;
   },
 
@@ -17,6 +22,22 @@ export const userService = {
   async getFullById(id: number): Promise<UserFullDto> {
     const response = await api.get<UserFullDto>(
       API_ROUTES.USER.FULL_DETAIL(id)
+    );
+    return response.data;
+  },
+
+  async getStudentsByEstablishment(
+    establishmentId: number
+  ): Promise<UserFullDto[]> {
+    const response = await api.get<UserFullDto[]>(
+      API_ROUTES.USER.STUDENTS_BY_ESTABLISHMENT(establishmentId)
+    );
+    return response.data;
+  },
+
+  async getUsersByClassroom(classroomId: number): Promise<UserFullDto[]> {
+    const response = await api.get<UserFullDto[]>(
+      API_ROUTES.USER.USERS_BY_CLASSROOM(classroomId)
     );
     return response.data;
   },

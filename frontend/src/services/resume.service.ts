@@ -9,19 +9,20 @@ export async function sendResumeFile(file: File, lang: string = "fr") {
       body: formData,
       credentials: "include",
       headers: {
-        "Accept": "application/json",
+        Accept: "application/json",
       },
     });
 
     if (!res.ok) {
-      const error = await res.json().catch(() => ({ message: "Erreur serveur" }));
+      const error = await res
+        .json()
+        .catch(() => ({ message: "Erreur serveur" }));
       throw new Error(error.message || "Erreur serveur");
     }
-    
+
     return await res.json();
   } catch (error) {
     console.error("Error sending resume:", error);
     throw error;
   }
 }
-  

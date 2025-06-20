@@ -10,7 +10,10 @@ public class AddressDto {
   private String postalCode;
   private String city;
   private String country;
-  private int userId;
+  private Integer userId;
+  private Integer establishmentId;
+  private java.time.LocalDateTime creationDate;
+  private java.time.LocalDateTime updatedDate;
 
   public AddressDto() {
   }
@@ -21,7 +24,10 @@ public class AddressDto {
     this.postalCode = address.getPostalCode();
     this.city = address.getCity();
     this.country = address.getCountry();
-    this.userId = address.getUser().getId();
+    this.creationDate = address.getCreationDate();
+    this.updatedDate = address.getUpdatedDate();
+    this.userId = address.getUser() != null ? address.getUser().getId() : null;
+    this.establishmentId = address.getEstablishment() != null ? address.getEstablishment().getId() : null;
   }
 
   // Getters
@@ -67,12 +73,36 @@ public class AddressDto {
     this.country = country;
   }
 
-  public int getUserId() {
+  public Integer getUserId() {
     return userId;
   }
 
-  public void setUserId(int userId) {
+  public void setUserId(Integer userId) {
     this.userId = userId;
+  }
+
+  public Integer getEstablishmentId() {
+    return establishmentId;
+  }
+
+  public void setEstablishmentId(Integer establishmentId) {
+    this.establishmentId = establishmentId;
+  }
+
+  public java.time.LocalDateTime getCreationDate() {
+    return creationDate;
+  }
+
+  public void setCreationDate(java.time.LocalDateTime creationDate) {
+    this.creationDate = creationDate;
+  }
+
+  public java.time.LocalDateTime getUpdatedDate() {
+    return updatedDate;
+  }
+
+  public void setUpdatedDate(java.time.LocalDateTime updatedDate) {
+    this.updatedDate = updatedDate;
   }
 
   @Override
@@ -84,6 +114,9 @@ public class AddressDto {
         ", city='" + city + '\'' +
         ", country='" + country + '\'' +
         ", userId=" + userId +
+        ", establishmentId=" + establishmentId +
+        ", creationDate=" + creationDate +
+        ", updatedDate=" + updatedDate +
         '}';
   }
 
@@ -94,16 +127,19 @@ public class AddressDto {
     if (o == null || getClass() != o.getClass())
       return false;
     AddressDto that = (AddressDto) o;
-    return id == that.id &&
+    return Objects.equals(id, that.id) &&
         Objects.equals(street, that.street) &&
         Objects.equals(postalCode, that.postalCode) &&
         Objects.equals(city, that.city) &&
         Objects.equals(country, that.country) &&
-        userId == that.userId;
+        Objects.equals(userId, that.userId) &&
+        Objects.equals(establishmentId, that.establishmentId) &&
+        Objects.equals(creationDate, that.creationDate) &&
+        Objects.equals(updatedDate, that.updatedDate);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, street, postalCode, city, country, userId);
+    return Objects.hash(id, street, postalCode, city, country, userId, establishmentId, creationDate, updatedDate);
   }
 }

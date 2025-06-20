@@ -2,6 +2,7 @@ package com.quest.etna.model;
 
 import jakarta.persistence.*;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "classroom")
@@ -13,6 +14,10 @@ public class Classroom {
   @Column(name = "class_name", nullable = false, length = 100)
   private String className;
 
+  @Enumerated(EnumType.STRING)
+  @Column(name = "class_level", nullable = false)
+  private ClassLevel classLevel;
+
   @ManyToOne
   @JoinColumn(name = "establishment_id")
   private Establishment establishment;
@@ -22,7 +27,7 @@ public class Classroom {
   private Teacher mainTeacher;
 
   @OneToMany(mappedBy = "classroom")
-  private List<Student> students;
+  private Set<Student> students;
 
   @OneToMany(mappedBy = "classroom")
   private List<Course> courses;
@@ -44,6 +49,14 @@ public class Classroom {
     this.className = className;
   }
 
+  public ClassLevel getClassLevel() {
+    return classLevel;
+  }
+
+  public void setClassLevel(ClassLevel classLevel) {
+    this.classLevel = classLevel;
+  }
+
   public Establishment getEstablishment() {
     return establishment;
   }
@@ -60,11 +73,11 @@ public class Classroom {
     this.mainTeacher = mainTeacher;
   }
 
-  public List<Student> getStudents() {
+  public Set<Student> getStudents() {
     return students;
   }
 
-  public void setStudents(List<Student> students) {
+  public void setStudents(Set<Student> students) {
     this.students = students;
   }
 

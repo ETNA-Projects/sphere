@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.quest.etna.dto.UserFullDto;
 import com.quest.etna.dto.UserRegisterDto;
+import com.quest.etna.dto.CreateUserDto;
 import com.quest.etna.model.User;
 
 /**
@@ -39,6 +40,24 @@ public interface IUserService {
   UserFullDto getUserFullById(int id);
 
   /**
+   * Get all students of an establishment
+   * 
+   * @param establishmentId
+   * @param currentUser
+   * @return List of UserFullDto
+   */
+  List<UserFullDto> getStudentsByEstablishment(int establishmentId, User currentUser);
+
+  /**
+   * Get all users in a classroom (students, main teacher, course teachers)
+   * 
+   * @param classroomId
+   * @param currentUser
+   * @return List of UserFullDto
+   */
+  List<UserFullDto> getUsersByClassroom(int classroomId, User currentUser);
+
+  /**
    * Update a user
    * 
    * @param id
@@ -66,4 +85,23 @@ public interface IUserService {
    * @return void
    */
   void deleteUser(int id, User currentUser);
+
+  /**
+   * Create a new user
+   * 
+   * @param createUserDto
+   * @param currentUser
+   * @return UserRegisterDto
+   */
+  UserRegisterDto createUser(CreateUserDto createUserDto, User currentUser);
+
+  /**
+   * Assign a user to an establishment
+   * 
+   * @param userId
+   * @param establishmentId
+   * @param currentUser
+   * @return UserRegisterDto
+   */
+  UserRegisterDto assignUserToEstablishment(int userId, int establishmentId, User currentUser);
 }

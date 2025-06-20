@@ -1,23 +1,22 @@
 package com.quest.etna.mapper;
 
-import com.quest.etna.dto.QuizDto;
+import com.quest.etna.dto.QuizRequestDto;
+import com.quest.etna.dto.QuizResponseDto;
 import com.quest.etna.model.Quiz;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
 
 @Mapper(componentModel = "spring")
 public interface QuizMapper {
 
-  QuizMapper INSTANCE = Mappers.getMapper(QuizMapper.class);
+  // Quiz -> QuizResponseDto
+  @Mapping(target = "chapterName", source = "chapter.chapterName")
+  @Mapping(target = "creatorUsername", source = "creator.username")
+  QuizResponseDto toQuizResponseDto(Quiz quiz);
 
-  // Quiz -> QuizDto
-  @Mapping(target = "chapterId", source = "chapter.id")
-  @Mapping(target = "creatorId", source = "creator.id")
-  QuizDto toQuizDto(Quiz quiz);
-
-  // QuizDto -> Quiz
+  // QuizRequestDto -> Quiz
   @Mapping(target = "chapter", ignore = true)
   @Mapping(target = "creator", ignore = true)
-  Quiz toQuiz(QuizDto quizDto);
+  @Mapping(target = "id", ignore = true)
+  Quiz toQuiz(QuizRequestDto quizRequestDto);
 }

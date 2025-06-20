@@ -1,25 +1,28 @@
 package com.quest.etna.interfaces;
 
-import com.quest.etna.dto.ExerciseDto;
-import com.quest.etna.model.User;
-
 import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.quest.etna.dto.ExerciseRequestDto;
+import com.quest.etna.dto.ExerciseResponseDto;
+import com.quest.etna.model.User;
 
 public interface IExerciseService {
 
-  List<ExerciseDto> getAll(User user);
+  List<ExerciseResponseDto> getAll(User user);
 
-  ExerciseDto getById(int id, User user);
+  ExerciseResponseDto getById(int id, User user);
 
-  ExerciseDto create(ExerciseDto exerciseDto, User user);
+  ExerciseResponseDto create(ExerciseRequestDto exerciseDto, User user);
 
-  ExerciseDto update(int id, ExerciseDto exerciseDto, User user);
+  ExerciseResponseDto update(int id, ExerciseRequestDto exerciseDto, User user);
 
   void delete(int id, User user);
 
-  List<ExerciseDto> getByChapter(int chapterId, User user);
+  List<ExerciseResponseDto> getByChapter(int chapterId, User user);
 
-  List<ExerciseDto> getByCreator(int creatorId, User user);
+  List<ExerciseResponseDto> getByCreator(int creatorId, User user);
 
-  List<ExerciseDto> searchByTitle(String title, User user);
+  List<ExerciseResponseDto> searchByTitle(String title, User user);
 }

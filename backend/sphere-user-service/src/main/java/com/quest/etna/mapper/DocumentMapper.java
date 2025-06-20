@@ -1,23 +1,22 @@
 package com.quest.etna.mapper;
 
-import com.quest.etna.dto.DocumentDto;
+import com.quest.etna.dto.DocumentRequestDto;
+import com.quest.etna.dto.DocumentResponseDto;
 import com.quest.etna.model.Document;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
 
 @Mapper(componentModel = "spring")
 public interface DocumentMapper {
 
-  DocumentMapper INSTANCE = Mappers.getMapper(DocumentMapper.class);
+  // Document -> DocumentResponseDto
+  @Mapping(target = "chapterName", source = "chapter.chapterName")
+  @Mapping(target = "creatorUsername", source = "creator.username")
+  DocumentResponseDto toDocumentResponseDto(Document document);
 
-  // Document -> DocumentDto
-  @Mapping(target = "chapterId", source = "chapter.id")
-  @Mapping(target = "creatorId", source = "creator.id")
-  DocumentDto toDocumentDto(Document document);
-
-  // DocumentDto -> Document
+  // DocumentRequestDto -> Document
   @Mapping(target = "chapter", ignore = true)
   @Mapping(target = "creator", ignore = true)
-  Document toDocument(DocumentDto documentDto);
+  @Mapping(target = "id", ignore = true)
+  Document toDocument(DocumentRequestDto documentRequestDto);
 }

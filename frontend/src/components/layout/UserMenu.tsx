@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { isAdmin, isEstablishment, isStudent, isTeacher } from "@/lib/roles";
 
 export function UserMenu() {
   const { user, logout, isLoading } = useAuth();
@@ -12,7 +13,15 @@ export function UserMenu() {
       <p className="text-sm text-muted-foreground">
         Connecté en tant{" "}
         <span className="font-medium text-foreground">
-          {user?.role === "ROLE_ADMIN" ? "qu'administrateur" : "qu'utilisateur"}
+          {isAdmin(user)
+            ? "qu'administrateur"
+            : isTeacher(user)
+            ? "qu'enseignant"
+            : isStudent(user)
+            ? "qu'étudiant"
+            : isEstablishment(user)
+            ? "qu'établissement"
+            : "qu'utilisateur"}
         </span>
       </p>
       {!isLoading &&

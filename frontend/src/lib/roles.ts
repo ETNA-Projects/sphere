@@ -5,6 +5,14 @@ export function isAdmin(user: UserDto | null): boolean {
   return user?.role === "ROLE_ADMIN";
 }
 
-export function isUser(user: UserDto | null): boolean {
-  return user?.role === "ROLE_USER";
+export function isTeacher(user: UserDto | null): boolean {
+  return user?.role === "ROLE_TEACHER";
+}
+
+export function isStudent(user: UserDto | null): boolean {
+  return user?.role === "ROLE_STUDENT";
+}
+
+export function isEstablishment(user: UserDto | null): boolean {
+  return user?.role === "ROLE_ESTABLISHMENT";
 }

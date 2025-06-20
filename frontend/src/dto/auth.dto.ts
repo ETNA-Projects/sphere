@@ -1,3 +1,5 @@
+import { UserRole } from "./user.dto";
+
 export interface LoginRequest {
   username: string;
   password: string;
@@ -11,7 +13,7 @@ export interface LoginResponse {
 export interface RegisterRequest {
   username: string;
   password: string;
-  isAdmin?: boolean;
+  role: UserRole;
 }
 
 export interface RegisterResponse {
