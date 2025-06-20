@@ -49,7 +49,7 @@ class SecurityConfigTest {
     when(http.addFilterBefore(any(), any())).thenReturn(http);
     when(http.build()).thenReturn(mock(DefaultSecurityFilterChain.class));
 
-    SecurityFilterChain filterChain = securityConfig.securityFilterChain(http);
+    SecurityFilterChain filterChain = securityConfig.prodSecurityFilterChain(http);
 
     assertNotNull(filterChain);
 
