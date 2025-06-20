@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { User, Users, FileText, HelpCircle } from "lucide-react";
+import { User, Users, FileText, HelpCircle, NotebookPen } from "lucide-react";
 import { isAdmin } from "@/lib/roles";
 import { WEB_ROUTES } from "@/constants/routes";
 import type { UserDto } from "@/dto/user.dto";
@@ -40,6 +40,13 @@ export function NavTabs({ user, pathname }: NavTabsProps) {
       href: WEB_ROUTES.QUIZ,
       icon: HelpCircle,
       current: pathname === WEB_ROUTES.QUIZ,
+      show: true,
+    },
+    {
+      name: "Exercice",
+      href: WEB_ROUTES.EXERCISE,
+      icon: NotebookPen,
+      current: pathname === WEB_ROUTES.EXERCISE,
       show: true,
     },
   ];

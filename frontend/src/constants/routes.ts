@@ -26,4 +26,5 @@ export const WEB_ROUTES = {
   USER_DETAIL: (id: number | string) => `/users/${id}`,
   QUIZ: "/quiz",
   RESUME: "/resume",
+  EXERCISE: "/exercises",
 };
