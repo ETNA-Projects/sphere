@@ -17,6 +17,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import com.quest.etna.dto.ExerciseGenerationDto;
+import org.springframework.scheduling.annotation.Async;
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/exercise")
@@ -90,7 +92,16 @@ public class ExerciseController {
       @RequestParam(value = "lang", defaultValue = "fr") String lang) {
       // 1. Appel service Python pour générer le PDF
       byte[] pdfBytes = iaServiceClient.generateExercisePdf(file, lang);
-      // 2. Retourner le PDF généré directement
+      // 2. Upload asynchrone sur Minio
+      CompletableFuture.runAsync(() -> {
+          try {
+              storageClient.uploadGeneratedPdf(pdfBytes, "exercises.pdf");
+          } catch (Exception e) {
+              // Log l'erreur mais ne bloque pas la réponse au front
+              e.printStackTrace();
+          }
+      });
+      // 3. Retourner le PDF généré directement
       return ResponseEntity.ok()
           .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=exercises.pdf")
           .contentType(MediaType.APPLICATION_PDF)
